@@ -34,7 +34,9 @@ ALLOWED_HOSTS = os.environ.get('DJANGO_ALLOWED_HOSTS', 'localhost,127.0.0.1,.loc
 
 # SaaS: each doctor's site is <slug>.PLATFORM_DOMAIN or their own custom domain.
 PLATFORM_DOMAIN = os.environ.get('PLATFORM_DOMAIN', 'localhost')
-DEFAULT_TENANT_SLUG = os.environ.get('DEFAULT_TENANT_SLUG', 'kajol')
+DEFAULT_TENANT_SLUG = os.environ.get('DEFAULT_TENANT_SLUG', 'drkajol')
+# Redirect a doctor's subdomain / www. to their own domain (301). Off in local dev so *.localhost keeps working.
+CANONICAL_REDIRECT = os.environ.get('CANONICAL_REDIRECT', '0' if DEBUG else '1') == '1'
 
 
 # Application definition

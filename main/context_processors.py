@@ -19,5 +19,8 @@ def site_context(request):
         "nav_services": Service.objects.filter(tenant=tenant, is_active=True),
         "whatsapp_url": site.whatsapp_link(f"আসসালামু আলাইকুম {site.name_bn}, আমি একটি বিষয়ে পরামর্শ নিতে চাই।"),
         "promo_topbar": get_promotions(tenant, "topbar"),
+        # SEO: tell Google the one official address of every page.
+        "canonical_url": (f"https://{tenant.domain}{request.path}" if tenant.domain
+                          else request.build_absolute_uri(request.path)),
     })
     return ctx

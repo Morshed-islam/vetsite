@@ -1,11 +1,24 @@
 from django.conf import settings
-from django.http import Http404
+from django.http import Http404, HttpResponsePermanentRedirect
 from django.shortcuts import render
 
 from .models import Tenant
 
 # Paths that work even when a doctor's site is switched off (or on the platform's own domain).
 ALWAYS_OPEN = ("/dashboard", "/admin", "/static", "/media", "/go/", "/internal/", "/healthz")
+
+
+def canonical_redirect(request, tenant):
+    """SEO: if a doctor has their own domain, send visitors on any other address
+    (subdomain, www.) to it with a permanent redirect — one address per site for Google."""
+    if not (settings.CANONICAL_REDIRECT and tenant and tenant.domain):
+        return None
+    if request.method not in ("GET", "HEAD") or request.path.startswith(ALWAYS_OPEN):
+        return None
+    if request.get_host().split(":")[0].lower() == tenant.domain:
+        return None
+    scheme = "https" if request.is_secure() else "http"
+    return HttpResponsePermanentRedirect(f"{scheme}://{tenant.domain}{request.get_full_path()}")
 
 
 def _clean(host):
@@ -51,4 +64,7 @@ class TenantMiddleware:
                 raise Http404("এই ঠিকানায় কোনো সাইট নেই।")
             elif not request.tenant.is_active:
                 return render(request, "main/suspended.html", {"tenant": request.tenant}, status=503)
+        redirect = canonical_redirect(request, request.tenant)
+        if redirect:
+            return redirect
         return self.get_response(request)

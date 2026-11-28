@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}{{ site.name_en }} — ভেটেরিনারি চিকিৎসক ও খামার পরামর্শক{% endblock %}</title>
   <meta name="description" content="{% block description %}{{ site.hero_text }}{% endblock %}">
+  {% if canonical_url %}<link rel="canonical" href="{{ canonical_url }}">
+  <meta property="og:url" content="{{ canonical_url }}">{% endif %}
   <meta property="og:title" content="{{ site.name_en }}">
   <meta property="og:description" content="{{ site.hero_text }}">
   <meta name="theme-color" content="#0a3d2c">
