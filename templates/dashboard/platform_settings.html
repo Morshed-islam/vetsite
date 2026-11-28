@@ -1,12 +1,12 @@
 {% extends "dashboard/base.html" %}
-{% block title %}ডেভেলপার ক্রেডিট{% endblock %}
-{% block heading %}ডেভেলপার ক্রেডিট ও প্ল্যাটফর্ম{% endblock %}
-{% block subheading %}সব সাইট ও ড্যাশবোর্ডের ফুটারে যা দেখাবে{% endblock %}
+{% block title %}ল্যান্ডিং ও ক্রেডিট{% endblock %}
+{% block heading %}ল্যান্ডিং পেজ ও ডেভেলপার ক্রেডিট{% endblock %}
+{% block subheading %}প্ল্যাটফর্মের ল্যান্ডিং পেজের লেখা ও দাম, আর সব সাইটের ফুটারের ক্রেডিট{% endblock %}
 {% block content %}
 <form method="post" novalidate>{% csrf_token %}
   <div class="form-layout">
     <div class="card">
-      <div class="card-h"><h2><i class="bi bi-code-slash"></i>ডেভেলপারের তথ্য</h2></div>
+      <div class="card-h"><h2><i class="bi bi-code-slash"></i>তথ্য</h2>{% if landing_url %}<a class="btn btn-light btn-sm" href="{{ landing_url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> ল্যান্ডিং পেজ দেখুন</a>{% endif %}</div>
       <div class="card-b"><div class="fields">{% for f in form %}{% include "dashboard/_field.html" %}{% endfor %}</div></div>
     </div>
     <div class="side-sticky">

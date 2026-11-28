@@ -11,6 +11,9 @@
   <div class="card kpi"><div class="lbl">সব সাইটে বুকিং (৩০ দিন)</div><div class="val">{{ stats.bookings_30|bn }}</div><div class="foot">প্ল্যাটফর্মের ব্যবহার</div><span class="ic ic-blue"><i class="bi bi-calendar2-check"></i></span></div>
 </div>
 
+{% if stats.new_leads %}
+<a class="notice info" href="{% url 'dashboard:section_list' 'leads' %}" style="color:inherit"><i class="bi bi-person-raised-hand"></i><div><b>{{ stats.new_leads|bn }} জন নতুন আগ্রহী ডাক্তার</b> ল্যান্ডিং পেজ থেকে যোগাযোগ করেছেন — দেখুন →</div></a>
+{% endif %}
 {% if expiring %}
 <div class="notice warn"><i class="bi bi-clock-history"></i><div><b>পেমেন্টের মেয়াদ শেষ / শেষ হচ্ছে:</b>
   {% for t in expiring %}<a href="{% url 'dashboard:platform_tenant_edit' t.pk %}">{{ t.name }}</a> ({{ t.paid_until|date:"d M" }}){% if not forloop.last %}, {% endif %}{% endfor %}</div></div>

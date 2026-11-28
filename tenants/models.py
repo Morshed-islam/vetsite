@@ -99,6 +99,23 @@ class PlatformSetting(models.Model):
     developer_website = models.URLField("ওয়েবসাইট", blank=True)
     platform_name = models.CharField("প্ল্যাটফর্মের নাম", max_length=100, default="VetSite Pro")
 
+    # Landing page (platform's own domain)
+    landing_headline = models.CharField(
+        "ল্যান্ডিং — শিরোনাম", max_length=200,
+        default="ভেটেরিনারি ডাক্তারদের জন্য প্রফেশনাল ওয়েবসাইট",
+    )
+    landing_subtitle = models.TextField(
+        "ল্যান্ডিং — উপশিরোনাম",
+        default="অনলাইন অ্যাপয়েন্টমেন্ট, বিকাশ/নগদ পেমেন্ট, কোর্স, ব্লগ আর নিজের অ্যাডমিন ড্যাশবোর্ড — "
+                "সব এক জায়গায়। কোডিং ছাড়াই আজই আপনার নিজের ওয়েবসাইট চালু করুন।",
+    )
+    demo_url = models.URLField("লাইভ ডেমো লিংক", blank=True,
+                               help_text="ফাঁকা রাখলে ডিফল্ট ডাক্তারের সাইট ডেমো হিসেবে দেখাবে।")
+    price_free_note = models.CharField("ফ্রি প্ল্যানের নোট", max_length=100, default="সাইটে স্পনসরড বিজ্ঞাপন থাকবে")
+    price_basic = models.PositiveIntegerField("বেসিক প্ল্যান (৳/মাস)", default=500)
+    price_pro = models.PositiveIntegerField("প্রো প্ল্যান (৳/মাস)", default=1500)
+    setup_fee = models.PositiveIntegerField("এককালীন সেটআপ ফি (৳) — ০ হলে দেখাবে না", default=0)
+
     class Meta:
         verbose_name = "প্ল্যাটফর্ম সেটিংস"
         verbose_name_plural = "প্ল্যাটফর্ম সেটিংস"
@@ -164,3 +181,26 @@ class PromotionClick(models.Model):
 
     class Meta:
         ordering = ["-created_at"]
+
+
+class PlatformLead(models.Model):
+    """A doctor interested in buying a site (from the landing page form)."""
+
+    PLANS = [("free", "ফ্রি"), ("basic", "বেসিক"), ("pro", "প্রো"), ("unsure", "এখনো ঠিক করিনি")]
+
+    name = models.CharField("নাম", max_length=120)
+    phone = models.CharField("মোবাইল", max_length=20)
+    district = models.CharField("জেলা / এলাকা", max_length=120, blank=True)
+    plan = models.CharField("আগ্রহী প্ল্যান", max_length=10, choices=PLANS, default="unsure")
+    message = models.TextField("বার্তা", blank=True)
+    is_contacted = models.BooleanField("যোগাযোগ করা হয়েছে", default=False)
+    note = models.TextField("নোট (শুধু সুপার অ্যাডমিন)", blank=True)
+    created_at = models.DateTimeField("সময়", auto_now_add=True)
+
+    class Meta:
+        ordering = ["-created_at"]
+        verbose_name = "আগ্রহী ডাক্তার"
+        verbose_name_plural = "আগ্রহী ডাক্তার (লিড)"
+
+    def __str__(self):
+        return f"{self.name} ({self.phone})"

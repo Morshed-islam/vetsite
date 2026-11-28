@@ -18,6 +18,9 @@ signer = Signer(salt="booking")
 
 
 def home(request):
+    if getattr(request, "is_platform_site", False):
+        from tenants.views import landing
+        return landing(request)
     t = request.tenant
     return render(request, "main/home.html", {
         "services": Service.objects.filter(tenant=t, is_active=True),

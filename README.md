@@ -10,9 +10,10 @@ site, theme, data and login. The super admin (platform owner) manages doctors, p
 | Doctor admin | user linked to a doctor via `Membership` | Only their own site's content, bookings, messages, settings and theme |
 
 ## How sites are found (tenancy)
+- `PLATFORM_DOMAIN` itself (e.g. `vetsitepro.deenagro.com`) → **VetSite Pro landing page** (features, pricing, demo link, lead form). Text, prices and demo link are edited in super admin → ল্যান্ডিং ও ক্রেডিট; enquiries appear under আগ্রহী ডাক্তার.
 - `<slug>.PLATFORM_DOMAIN` → that doctor's site (dev: `http://kajol.localhost:8000`)
 - Custom domain on the doctor (e.g. `drmehedihasankajol.com`) → that doctor's site
-- `localhost` / bare platform domain → `DEFAULT_TENANT_SLUG`
+- `127.0.0.1` (local dev only) → `DEFAULT_TENANT_SLUG`; dev landing page is `http://localhost:8002`
 - A switched-off doctor's site shows a "temporarily closed" page; their dashboard still works.
 
 ## Revenue features

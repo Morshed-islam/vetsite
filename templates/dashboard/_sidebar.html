@@ -24,8 +24,9 @@
     <div class="sb-group-title">প্ল্যাটফর্ম (সুপার অ্যাডমিন)</div>
     <a class="sb-link {% if url_name == 'platform_home' %}on{% endif %}" href="{% url 'dashboard:platform_home' %}"><i class="bi bi-globe2"></i>প্ল্যাটফর্ম ওভারভিউ</a>
     <a class="sb-link {% if url_name == 'platform_tenants' or url_name == 'platform_tenant_add' or url_name == 'platform_tenant_edit' %}on{% endif %}" href="{% url 'dashboard:platform_tenants' %}"><i class="bi bi-people"></i>ডাক্তার / ক্লায়েন্ট</a>
+    <a class="sb-link {% if current_key == 'leads' %}on{% endif %}" href="{% url 'dashboard:section_list' 'leads' %}"><i class="bi bi-person-raised-hand"></i>আগ্রহী ডাক্তার{% if new_leads %}<span class="count">{{ new_leads }}</span>{% endif %}</a>
     <a class="sb-link {% if current_key == 'promotions' %}on{% endif %}" href="{% url 'dashboard:section_list' 'promotions' %}"><i class="bi bi-megaphone"></i>প্রমোশন / বিজ্ঞাপন</a>
-    <a class="sb-link {% if url_name == 'platform_settings' %}on{% endif %}" href="{% url 'dashboard:platform_settings' %}"><i class="bi bi-code-slash"></i>ডেভেলপার ক্রেডিট</a>
+    <a class="sb-link {% if url_name == 'platform_settings' %}on{% endif %}" href="{% url 'dashboard:platform_settings' %}"><i class="bi bi-code-slash"></i>ল্যান্ডিং ও ক্রেডিট</a>
   </div>
   {% endif %}
   <div class="sb-foot">

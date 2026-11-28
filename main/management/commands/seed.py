@@ -134,7 +134,7 @@ class Command(BaseCommand):
     def handle(self, *args, **opts):
         PlatformSetting.load()
         t, _ = Tenant.objects.get_or_create(slug="kajol", defaults=dict(
-            name="ডা. মেহেদী হাসান কাজল", domain="drmehedihasankajol.com", booking_prefix="DK", theme="emerald"))
+            name="ডা. মেহেদী হাসান কাজল", domain="drkajol.deenagro.com", booking_prefix="DK", theme="emerald"))
         site = SiteSetting.for_tenant(t)
         for k, v in KAJOL_SITE.items():
             setattr(site, k, v)

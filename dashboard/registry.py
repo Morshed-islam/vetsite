@@ -6,7 +6,7 @@ from main.models import (
     BlogCategory, BlogPost, Course, ExpertiseCard, FarmSection, GalleryItem, Milestone, Product,
     Service, Testimonial,
 )
-from tenants.models import Promotion
+from tenants.models import PlatformLead, Promotion
 
 # columns: (field_or_attr, label, kind) — kind: text | money | bool | image | badge | date
 SECTIONS = {
@@ -87,6 +87,14 @@ SECTIONS["promotions"] = dict(
              ("impressions", "দেখা", "text"), ("clicks", "ক্লিক", "text"), ("ctr", "CTR %", "text"),
              ("is_active", "চালু", "bool")],
     search=["title", "text"], toggles=["is_active"],
+)
+
+SECTIONS["leads"] = dict(
+    model=PlatformLead, title="আগ্রহী ডাক্তার (লিড)", icon="bi-person-raised-hand", group="প্ল্যাটফর্ম", scope="platform",
+    fields=["name", "phone", "district", "plan", "message", "is_contacted", "note"],
+    columns=[("name", "নাম", "text"), ("phone", "মোবাইল", "text"), ("get_plan_display", "প্ল্যান", "badge"),
+             ("district", "জেলা", "text"), ("created_at", "তারিখ", "date"), ("is_contacted", "যোগাযোগ হয়েছে", "bool")],
+    search=["name", "phone", "district"], toggles=["is_contacted"],
 )
 
 GROUP_ORDER = ["কনটেন্ট", "ব্লগ", "প্রোফাইল"]

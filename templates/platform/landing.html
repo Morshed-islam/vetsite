@@ -1,0 +1,303 @@
+{% load static bn %}<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ platform.platform_name }} — {{ platform.landing_headline }}</title>
+  <meta name="description" content="{{ platform.landing_subtitle|truncatechars:160 }}">
+  <meta property="og:title" content="{{ platform.platform_name }} — {{ platform.landing_headline }}">
+  <meta property="og:description" content="{{ platform.landing_subtitle|truncatechars:160 }}">
+  <meta name="theme-color" content="#0a3d2c">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23117a56'/><text x='32' y='43' font-size='28' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'>VS</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}?v=8">
+  <link rel="stylesheet" href="{% static 'css/landing.css' %}?v=1">
+</head>
+<body class="lp">
+
+<header class="header lp-header">
+  <div class="container">
+    <a href="/" class="brand" aria-label="{{ platform.platform_name }}">
+      <span class="brand-mark"><i class="bi bi-heart-pulse-fill"></i></span>
+      <span class="brand-text"><strong>{{ platform.platform_name }}</strong><span>ভেট ডাক্তারদের ওয়েবসাইট প্ল্যাটফর্ম</span></span>
+    </a>
+    <nav class="lp-nav" aria-label="প্রধান মেনু">
+      <a href="#features">ফিচার</a>
+      <a href="#how">কীভাবে কাজ করে</a>
+      <a href="#pricing">দাম</a>
+      <a href="#faq">প্রশ্নোত্তর</a>
+    </nav>
+    <div class="header-cta">
+      <a href="{% url 'dashboard:login' %}" class="btn btn-outline lp-login"><i class="bi bi-box-arrow-in-right"></i><span>লগইন</span></a>
+      <a href="#contact" class="btn btn-primary lp-hide-sm">শুরু করুন</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero lp-hero">
+    <div class="container">
+      <div>
+        <div class="hero-badge"><b><i class="bi bi-stars"></i></b> বাংলাদেশের ভেট ডাক্তারদের জন্য তৈরি</div>
+        <h1 class="lp-h1">{{ platform.landing_headline }}</h1>
+        <p class="lead">{{ platform.landing_subtitle }}</p>
+        <div class="hero-actions">
+          {% if demo_url %}<a href="{{ demo_url }}" target="_blank" rel="noopener" class="btn btn-amber btn-lg"><i class="bi bi-eye"></i> লাইভ ডেমো দেখুন</a>{% endif %}
+          <a href="#contact" class="btn btn-ghost-light btn-lg"><i class="bi bi-chat-dots"></i> আমার সাইট চাই</a>
+        </div>
+        <div class="hero-pills">
+          <span><i class="bi bi-check2-circle"></i>কোডিং লাগবে না</span>
+          <span><i class="bi bi-check2-circle"></i>১–২ দিনে লাইভ</span>
+          <span><i class="bi bi-check2-circle"></i>ফ্রি প্ল্যান আছে</span>
+        </div>
+      </div>
+
+      <div class="lp-mock" aria-hidden="true">
+        <div class="mock-browser">
+          <div class="mock-bar"><i></i><i></i><i></i><span>drkajol.deenagro.com</span></div>
+          <div class="mock-site">
+            <div class="mock-hero">
+              <div class="mock-line w60 light"></div>
+              <div class="mock-line w40 amber"></div>
+              <div class="mock-line w80 faint"></div>
+              <div class="mock-btns"><span class="amber"></span><span class="ghost"></span></div>
+            </div>
+            <div class="mock-cards">
+              <div><i class="bi bi-heart-pulse"></i></div><div><i class="bi bi-house-heart"></i></div><div><i class="bi bi-mortarboard"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="mock-float mock-booking">
+          <span class="ic"><i class="bi bi-calendar2-check"></i></span>
+          <div><b>নতুন বুকিং</b><small>খামার ভিজিট · ৳২,০০০</small></div>
+        </div>
+        <div class="mock-float mock-pay">
+          <span class="ic wa"><i class="bi bi-whatsapp"></i></span>
+          <div><b>পেমেন্ট পেয়েছি</b><small>বিকাশ · TrxID যাচাই</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat"><strong>৬</strong><span>রঙের থিম</span></div>
+        <div class="stat"><strong>২৪/৭</strong><span>অনলাইন বুকিং</span></div>
+        <div class="stat"><strong>১০০%</strong><span>মোবাইল-ফ্রেন্ডলি</span></div>
+        <div class="stat"><strong>ফ্রি</strong><span>SSL ও সাবডোমেইন</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Features</div>
+        <h2>একজন ভেট ডাক্তারের যা যা দরকার — সব আছে</h2>
+        <p>রোগী খোঁজা থেকে পেমেন্ট নেওয়া পর্যন্ত পুরো কাজ এক ওয়েবসাইটে।</p>
+      </div>
+      <div class="grid grid-4">
+        {% for icon, title, text in features %}
+        <div class="card service-card reveal">
+          <div class="ic"><i class="bi {{ icon }}"></i></div>
+          <h3 style="font-size:19px">{{ title }}</h3>
+          <p style="margin:0">{{ text }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD SHOWCASE -->
+  <section class="section section-soft">
+    <div class="container split">
+      <div class="reveal">
+        <div class="eyebrow">Your Dashboard</div>
+        <h2 style="font-size:clamp(26px,3.6vw,38px)">নিজের সাইট নিজেই চালান — সহজ বাংলা ড্যাশবোর্ডে</h2>
+        <ul class="checklist" style="margin-top:20px">
+          <li><i class="bi bi-check-circle-fill"></i>এ মাসের আয়, বাকি পেমেন্ট ও বুকিংয়ের চার্ট এক নজরে</li>
+          <li><i class="bi bi-check-circle-fill"></i>বুকিংয়ের স্ট্যাটাস বদলান, এক ক্লিকে রোগীকে WhatsApp</li>
+          <li><i class="bi bi-check-circle-fill"></i>সেবা, কোর্স, ব্লগ, গ্যালারি — যোগ/সম্পাদনা/মুছুন</li>
+          <li><i class="bi bi-check-circle-fill"></i>প্রোফাইল ছবি, পেমেন্ট নম্বর, থিম — নিজেই বদলান</li>
+        </ul>
+        {% if demo_url %}<a href="{{ demo_url }}" target="_blank" rel="noopener" class="btn btn-primary"><i class="bi bi-eye"></i> ডেমো সাইট দেখুন</a>{% endif %}
+      </div>
+      <div class="lp-dash reveal" aria-hidden="true">
+        <div class="lp-dash-side"><i></i><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="lp-dash-main">
+          <div class="lp-kpis">
+            <div class="hero"><small>এ মাসের আয়</small><b>৳৬৭,৫০০</b></div>
+            <div><small>পেমেন্ট বাকি</small><b>৭</b></div>
+          </div>
+          <div class="lp-chart">{% for h in "473159628579"|make_list %}<span style="height:{% if h == '0' %}4{% else %}{{ h }}0{% endif %}%"></span>{% endfor %}</div>
+          <div class="lp-rows"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section section-dark" id="how">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow" style="color:var(--amber-500)">How it works</div>
+        <h2>মাত্র তিন ধাপে আপনার ওয়েবসাইট</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="step reveal"><h3>যোগাযোগ করুন</h3><p>নিচের ফর্ম পূরণ করুন বা WhatsApp করুন — আপনার প্রয়োজন জেনে নেব।</p></div>
+        <div class="step reveal"><h3>আমরা সেটআপ করি</h3><p>আপনার পরিচিতি, সেবা, ছবি ও পেমেন্ট নম্বর দিয়ে সাইট সাজিয়ে লাইভ করে দিই।</p></div>
+        <div class="step reveal"><h3>আপনি পরিচালনা করুন</h3><p>নিজের লগইন দিয়ে ড্যাশবোর্ড থেকে বুকিং, পেমেন্ট ও কনটেন্ট পরিচালনা করুন।</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THEMES -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Themes</div>
+        <h2>আপনার পছন্দের রঙে সাইট</h2>
+        <p>যেকোনো সময় ড্যাশবোর্ড থেকে এক ক্লিকে বদলানো যায়।</p>
+      </div>
+      <div class="lp-themes">
+        {% for key, t in themes.items %}
+        <div class="lp-theme reveal">
+          <div class="sw" style="background:linear-gradient(140deg,{{ t.g600 }},{{ t.g900 }})"><span style="background:{{ t.a500 }}"></span></div>
+          <b>{{ t.label }}</b>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section section-soft" id="pricing">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Pricing</div>
+        <h2>সহজ ও সাশ্রয়ী দাম</h2>
+        <p>{% if platform.setup_fee %}এককালীন সেটআপ ফি ৳{{ platform.setup_fee|bn }}। {% endif %}যেকোনো সময় প্ল্যান পরিবর্তন করা যায়।</p>
+      </div>
+      <div class="lp-plans">
+        <div class="lp-plan reveal">
+          <h3>ফ্রি</h3>
+          <div class="price-big">৳০<small>/মাস</small></div>
+          <p class="note">{{ platform.price_free_note }}</p>
+          <ul class="checklist">
+            <li><i class="bi bi-check-circle-fill"></i>পূর্ণাঙ্গ ওয়েবসাইট ও ড্যাশবোর্ড</li>
+            <li><i class="bi bi-check-circle-fill"></i>অনলাইন বুকিং ও পেমেন্ট</li>
+            <li><i class="bi bi-check-circle-fill"></i>সাবডোমেইন + ফ্রি SSL</li>
+            <li class="off"><i class="bi bi-x-circle"></i>স্পনসরড বিজ্ঞাপন থাকবে</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline btn-block" data-plan="free">ফ্রি শুরু করুন</a>
+        </div>
+        <div class="lp-plan reveal">
+          <h3>বেসিক</h3>
+          <div class="price-big">৳{{ platform.price_basic|bn }}<small>/মাস</small></div>
+          <p class="note">ছোট চেম্বার ও নতুন ডাক্তারদের জন্য</p>
+          <ul class="checklist">
+            <li><i class="bi bi-check-circle-fill"></i>ফ্রি প্ল্যানের সবকিছু</li>
+            <li><i class="bi bi-check-circle-fill"></i>নিজস্ব ডোমেইন সংযোগ</li>
+            <li><i class="bi bi-check-circle-fill"></i>কম বিজ্ঞাপন</li>
+            <li><i class="bi bi-check-circle-fill"></i>সেটআপে সহায়তা</li>
+          </ul>
+          <a href="#contact" class="btn btn-outline btn-block" data-plan="basic">বেসিক নিন</a>
+        </div>
+        <div class="lp-plan featured reveal">
+          <span class="ribbon">সবচেয়ে জনপ্রিয়</span>
+          <h3>প্রো</h3>
+          <div class="price-big">৳{{ platform.price_pro|bn }}<small>/মাস</small></div>
+          <p class="note">প্রতিষ্ঠিত ডাক্তার ও খামার পরামর্শকদের জন্য</p>
+          <ul class="checklist">
+            <li><i class="bi bi-check-circle-fill"></i>বেসিকের সবকিছু</li>
+            <li><i class="bi bi-check-circle-fill"></i><b>কোনো বিজ্ঞাপন নেই</b></li>
+            <li><i class="bi bi-check-circle-fill"></i>অগ্রাধিকার সাপোর্ট</li>
+            <li><i class="bi bi-check-circle-fill"></i>কনটেন্ট সাজাতে সহায়তা</li>
+          </ul>
+          <a href="#contact" class="btn btn-amber btn-block" data-plan="pro">প্রো নিন</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container lp-faq-wrap">
+      <div class="section-head"><div class="eyebrow">FAQ</div><h2>সাধারণ প্রশ্ন</h2></div>
+      <div class="lp-faq">
+        {% for q, a in faqs %}
+        <details class="reveal"{% if forloop.first %} open{% endif %}><summary>{{ q }}</summary><p>{{ a }}</p></details>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT / LEAD FORM -->
+  <section class="section section-soft" id="contact">
+    <div class="container split" style="align-items:start">
+      <div class="reveal">
+        <div class="eyebrow">Get Started</div>
+        <h2 style="font-size:clamp(26px,3.6vw,38px)">আপনার ওয়েবসাইট চালু করতে চান?</h2>
+        <p style="color:var(--muted)">ফর্মটি পূরণ করুন — আমরা ফোন বা WhatsApp-এ যোগাযোগ করে সব বুঝিয়ে দেব। কোনো বাধ্যবাধকতা নেই।</p>
+        <div class="contact-list" style="margin-top:24px">
+          {% if wa_url %}<a class="contact-item" href="{{ wa_url }}" target="_blank" rel="noopener"><span class="ic wa"><i class="bi bi-whatsapp"></i></span><div><span>WhatsApp</span><b>সরাসরি কথা বলুন</b></div></a>{% endif %}
+          {% if platform.developer_phone %}<a class="contact-item" href="tel:{{ platform.developer_phone }}"><span class="ic"><i class="bi bi-telephone"></i></span><div><span>ফোন</span><b class="en">{{ platform.developer_phone }}</b></div></a>{% endif %}
+          {% if platform.developer_facebook %}<a class="contact-item" href="{{ platform.developer_facebook }}" target="_blank" rel="noopener"><span class="ic fb"><i class="bi bi-facebook"></i></span><div><span>Facebook</span><b>মেসেজ পাঠান</b></div></a>{% endif %}
+          {% if demo_url %}<a class="contact-item" href="{{ demo_url }}" target="_blank" rel="noopener"><span class="ic"><i class="bi bi-eye"></i></span><div><span>লাইভ ডেমো</span><b>একটি বাস্তব সাইট দেখুন</b></div></a>{% endif %}
+        </div>
+      </div>
+      <div class="form-card reveal">
+        <h3 style="font-size:22px">ফ্রি পরামর্শের জন্য তথ্য দিন</h3>
+        {% for m in messages %}<div class="alert alert-success"><i class="bi bi-check-circle-fill"></i> {{ m }}</div>{% endfor %}
+        <form method="post" action="/#contact" novalidate>
+          {% csrf_token %}
+          {{ form.website }}
+          <div class="form-grid">
+            {% for f in form %}{% if f.name != "website" %}
+            <div class="field {% if f.name == 'message' %}full{% endif %}">
+              <label for="{{ f.id_for_label }}">{{ f.label }}{% if f.field.required %} <span class="req">*</span>{% endif %}</label>
+              {{ f }}
+              {% for e in f.errors %}<div class="err">{{ e }}</div>{% endfor %}
+            </div>
+            {% endif %}{% endfor %}
+            <div class="full"><button class="btn btn-primary btn-lg btn-block" type="submit"><i class="bi bi-send"></i> পাঠান</button></div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-bottom" style="margin-top:0;border-top:0">
+      <span>© {% now "Y" as y %}{{ y|bn }} {{ platform.platform_name }}। সর্বস্বত্ব সংরক্ষিত।</span>
+      {% include "partials/dev_credit.html" %}
+    </div>
+  </div>
+</footer>
+
+{% if wa_url %}<a href="{{ wa_url }}" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp-এ যোগাযোগ"><i class="bi bi-whatsapp"></i><span>WhatsApp</span></a>{% endif %}
+
+<script>
+  // reveal on scroll
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { threshold: 0.12 });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+  // plan buttons pre-select the plan in the form
+  document.querySelectorAll('[data-plan]').forEach(function (a) {
+    a.addEventListener('click', function () { var s = document.getElementById('id_plan'); if (s) s.value = a.dataset.plan; });
+  });
+</script>
+</body>
+</html>

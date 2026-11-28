@@ -9,7 +9,7 @@ from django.utils import timezone
 from django.views.decorators.http import require_POST
 
 from main.models import Booking
-from tenants.models import Membership, PlatformSetting, Promotion, PromotionClick, Tenant
+from tenants.models import Membership, PlatformLead, PlatformSetting, Promotion, PromotionClick, Tenant
 from tenants.provision import create_doctor
 
 from .access import ACTING_KEY, safe_next, superadmin_required
@@ -31,6 +31,7 @@ def platform_home(request):
             "bookings_30": Booking.objects.filter(created_at__gte=since).count(),
             "clicks_30": PromotionClick.objects.filter(created_at__gte=since).count(),
             "promos_live": Promotion.objects.filter(is_active=True).count(),
+            "new_leads": PlatformLead.objects.filter(is_contacted=False).count(),
         },
         "expiring": active.filter(paid_until__isnull=False, paid_until__lte=today + timedelta(days=7)).order_by("paid_until"),
         "tenants": tenants[:8],
@@ -106,4 +107,9 @@ def platform_settings(request):
         form.save()
         messages.success(request, "প্ল্যাটফর্ম সেটিংস সংরক্ষণ হয়েছে।")
         return redirect("dashboard:platform_settings")
-    return render(request, "dashboard/platform_settings.html", {"form": form})
+    from django.conf import settings
+    scheme = "https" if request.is_secure() else "http"
+    port = "" if request.get_port() in ("80", "443") else f":{request.get_port()}"
+    return render(request, "dashboard/platform_settings.html", {
+        "form": form, "landing_url": f"{scheme}://{settings.PLATFORM_DOMAIN}{port}/",
+    })

@@ -4,6 +4,7 @@ from django.utils.safestring import mark_safe
 
 from dashboard.registry import sidebar_groups
 from main.models import Booking, ContactMessage
+from tenants.models import PlatformLead
 from main.templatetags.bn import bn
 
 register = template.Library()
@@ -17,6 +18,7 @@ def sidebar(context):
         "request": request,
         "dash_site": context.get("dash_site"),
         "is_super": request.user.is_superuser,
+        "new_leads": PlatformLead.objects.filter(is_contacted=False).count() if request.user.is_superuser else 0,
         "groups": sidebar_groups(),
         "pending": Booking.objects.filter(tenant=tenant, status="pending").count(),
         "unread": ContactMessage.objects.filter(tenant=tenant, is_read=False).count(),
