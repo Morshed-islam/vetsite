@@ -9,3 +9,4 @@ dev_admin_credentials.txt
 .DS_Store
 .claude/settings.local.json
 *.log
+backups/

@@ -9,6 +9,58 @@
 
 একবার সেটআপ করার পর শুধু `git push` করলেই নতুন ভার্সন সার্ভারে চলে যাবে।
 
+> **GitHub Actions বন্ধ থাকলে** (যেমন অ্যাকাউন্টে billing লক) — নিচের “সহজ পদ্ধতি: deploy.sh” ব্যবহার করুন। এতে Actions, GHCR টোকেন বা SSH কী সিক্রেট কিছুই লাগে না।
+
+---
+
+## সহজ পদ্ধতি: deploy.sh (GitHub Actions ছাড়া)
+
+```
+git push ──▶ GitHub ──▶ (সার্ভারে) ./deploy/deploy.sh ──▶ git pull ▶ ব্যাকআপ ▶ Docker build ▶ রিস্টার্ট
+```
+
+**একবার সেটআপ** (DNS ঠিক করে, সার্ভারে `deploy/server-setup.sh` চালানোর পর — নিচের ধাপ ২ ও ৩ দেখুন), `deploy` ইউজার হিসেবে:
+
+```bash
+git clone https://github.com/Morshed-islam/vetsite.git /opt/vetsite
+```
+
+```bash
+cd /opt/vetsite && cp .env.example .env && nano .env
+```
+
+`.env`-এ আসল মান দিন (ধাপ ৩ দেখুন)। তারপর:
+
+```bash
+cd /opt/vetsite && ./deploy/deploy.sh
+```
+
+প্রথমবার শেষে:
+
+```bash
+cd /opt/vetsite && docker compose exec web python manage.py createsuperuser
+```
+
+```bash
+cd /opt/vetsite && docker compose exec web python manage.py seed
+```
+
+**প্রতিবার আপডেট:** নিজের কম্পিউটারে `git push`, তারপর সার্ভারে:
+
+```bash
+cd /opt/vetsite && ./deploy/deploy.sh
+```
+
+স্ক্রিপ্ট নিজে থেকে: নতুন কোড আনে → ডাটাবেসের ব্যাকআপ নেয় (`backups/`, ১৪ দিন রাখে) → image বানায় → রিস্টার্ট করে → সাইট চালু হয়েছে কি না যাচাই করে।
+
+**আগের ভার্সনে ফেরা (rollback):** ব্যর্থ হলে স্ক্রিপ্ট নিজেই কমান্ডটা দেখিয়ে দেবে, যেমন:
+
+```bash
+cd /opt/vetsite && REF=6f65cc2 ./deploy/deploy.sh
+```
+
+> এই পদ্ধতিতে ধাপ ৪ (SSH কী, GitHub Secrets) লাগবে না, আর `.env`-এ `WEB_IMAGE` যা-ই থাকুক স্ক্রিপ্ট নিজের বানানো image ব্যবহার করে।
+
 ---
 
 ## ধাপ ১ — GitHub-এ কোড তোলা
