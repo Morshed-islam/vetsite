@@ -1,0 +1,31 @@
+{% extends "dashboard/base.html" %}
+{% block title %}লগইন{% endblock %}
+{% block body %}
+<div class="login">
+  <div class="login-art">
+    <div style="position:relative;z-index:1">
+      <div class="sb-brand" style="padding:0"><span class="mark"><i class="bi bi-heart-pulse-fill"></i></span><div><strong>{{ platform.platform_name }}</strong><span>ভেটেরিনারি ডাক্তারদের ওয়েবসাইট প্ল্যাটফর্ম</span></div></div>
+      <h2>Admin Dashboard</h2>
+      <p>বুকিং, পেমেন্ট, কোর্স, ব্লগ ও পুরো ওয়েবসাইট এক জায়গা থেকে পরিচালনা করুন।</p>
+    </div>
+    <div class="feat">
+      <div><i class="bi bi-calendar2-check"></i>বুকিং ও পেমেন্ট ট্র্যাকিং</div>
+      <div><i class="bi bi-whatsapp"></i>এক ক্লিকে রোগীর সাথে WhatsApp</div>
+      <div><i class="bi bi-pencil-square"></i>সেবা, কোর্স ও ব্লগ সম্পাদনা</div>
+    </div>
+  </div>
+  <div class="login-form">
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div><h1>স্বাগতম 👋</h1><p style="color:var(--muted);margin:6px 0 0">ড্যাশবোর্ডে প্রবেশ করতে লগইন করুন</p></div>
+      {% if form.non_field_errors %}<div class="alert error"><i class="bi bi-exclamation-circle"></i>{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
+      <div class="f"><label for="{{ form.username.id_for_label }}">{{ form.username.label }}</label>{{ form.username }}</div>
+      <div class="f"><label for="{{ form.password.id_for_label }}">{{ form.password.label }}</label>{{ form.password }}</div>
+      <input type="hidden" name="next" value="{{ next }}">
+      <button class="btn btn-primary" style="justify-content:center;padding:12px" type="submit"><i class="bi bi-box-arrow-in-right"></i> লগইন</button>
+      <a href="{% url 'home' %}" style="text-align:center;font-size:14px">← ওয়েবসাইটে ফিরে যান</a>
+      <div class="login-credit">{% include "partials/dev_credit.html" %}</div>
+    </form>
+  </div>
+</div>
+{% endblock %}

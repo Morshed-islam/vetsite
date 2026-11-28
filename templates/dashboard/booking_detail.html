@@ -1,0 +1,60 @@
+{% extends "dashboard/base.html" %}{% load bn dash %}
+{% block title %}বুকিং {{ b.code }}{% endblock %}
+{% block heading %}বুকিং <span class="mono">{{ b.code }}</span>{% endblock %}
+{% block subheading %}{{ b.created_at|date:"d F Y, h:i A" }}{% endblock %}
+{% block actions %}<a href="{% url 'dashboard:bookings' %}" class="btn btn-light"><i class="bi bi-arrow-left"></i><span class="hide-sm"> তালিকা</span></a>{% endblock %}
+{% block content %}
+<div class="form-layout">
+  <div style="display:grid;gap:18px">
+    <div class="card">
+      <div class="card-h"><h2><i class="bi bi-person"></i>গ্রাহক ও বুকিং তথ্য</h2>{% status_pill b %}</div>
+      <div class="card-b">
+        <ul class="kv">
+          <li><span>নাম</span><b>{{ b.name }}</b></li>
+          <li><span>মোবাইল</span><b class="mono"><a href="tel:{{ b.phone }}">{{ b.phone }}</a></b></li>
+          <li><span>জেলা / এলাকা</span><b>{{ b.district|default:"—" }}</b></li>
+          <li><span>বিষয়</span><b>{{ b.item_name }}</b></li>
+          <li><span>পশুর তথ্য</span><b>{{ b.animal_info|default:"—" }}</b></li>
+          <li><span>পছন্দের তারিখ</span><b>{{ b.preferred_date|date:"d F Y"|default:"—" }}</b></li>
+        </ul>
+        {% if b.message %}<div style="margin-top:14px;padding:14px;background:var(--g50);border-radius:10px;white-space:pre-line">{{ b.message }}</div>{% endif %}
+      </div>
+    </div>
+    <form method="post" class="card">{% csrf_token %}
+      <div class="card-h"><h2><i class="bi bi-pencil-square"></i>পেমেন্ট ও স্ট্যাটাস আপডেট</h2></div>
+      <div class="card-b">
+        <div class="fields">
+          {% for f in form %}
+          <div class="f {% if f.name == 'admin_note' %}full{% endif %} {% if f.errors %}has-err{% endif %}">
+            <label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}
+            {% for e in f.errors %}<div class="err">{{ e }}</div>{% endfor %}
+          </div>
+          {% endfor %}
+        </div>
+        <div style="margin-top:18px"><button class="btn btn-primary"><i class="bi bi-check2"></i> সংরক্ষণ করুন</button></div>
+      </div>
+    </form>
+  </div>
+  <div class="side-sticky">
+    <div class="card card-b">
+      <div style="font-size:14px;color:var(--muted)">মোট ফি</div>
+      <div class="mono" style="font-size:30px;font-weight:700;color:var(--g700)">{{ b.amount|taka }}</div>
+      <ul class="kv" style="margin-top:8px">
+        <li><span>মাধ্যম</span><b>{{ b.get_payment_method_display }}</b></li>
+        <li><span>TrxID</span><b class="mono">{{ b.transaction_id|default:"—" }}</b></li>
+      </ul>
+      <div style="display:grid;gap:8px;margin-top:14px">
+        <form method="post" action="{% url 'dashboard:booking_status' b.pk %}">{% csrf_token %}
+          <input type="hidden" name="status" value="paid"><input type="hidden" name="next" value="{{ request.path }}">
+          <button class="btn btn-primary" style="width:100%;justify-content:center;{% if b.status != 'pending' %}opacity:.5{% endif %}" {% if b.status != 'pending' %}disabled{% endif %}><i class="bi bi-check2-circle"></i> পেমেন্ট পেয়েছি</button>
+        </form>
+        <a class="btn btn-wa" style="justify-content:center" href="{{ wa_customer }}" target="_blank" rel="noopener"><i class="bi bi-whatsapp"></i> গ্রাহককে WhatsApp</a>
+        <a class="btn btn-light" style="justify-content:center" href="tel:{{ b.phone }}"><i class="bi bi-telephone"></i> কল করুন</a>
+      </div>
+    </div>
+    <form method="post" action="{% url 'dashboard:booking_delete' b.pk %}" data-confirm="বুকিং {{ b.code }} স্থায়ীভাবে মুছে ফেলতে চান?">{% csrf_token %}
+      <button class="btn btn-danger" style="width:100%;justify-content:center"><i class="bi bi-trash"></i> বুকিং মুছুন</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

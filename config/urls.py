@@ -1,0 +1,17 @@
+from django.conf import settings
+from django.conf.urls.static import static
+from django.contrib import admin
+from django.urls import include, path
+
+from tenants.views import healthz, tls_check
+
+urlpatterns = [
+    path("internal/tls-check/", tls_check),
+    path("healthz", healthz),
+    path("admin/", admin.site.urls),
+    path("dashboard/", include("dashboard.urls")),
+    path("", include("main.urls")),
+]
+
+if settings.DEBUG:  # in production Caddy serves /media and /static
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

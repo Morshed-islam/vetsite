@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% load bn %}
+{% block title %}প্রোডাক্টস — {{ site.name_en }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" with title="আমাদের পণ্যসমূহ" eyebrow="Our Products" subtitle="খামারি ও প্রাণিসম্পদ খাতের প্রয়োজনীয় মানসম্পন্ন পণ্য।" %}
+<section class="section">
+  <div class="container">
+    <div class="soon-hero reveal">
+      <span class="tag tag-amber">শীঘ্রই আসছে</span>
+      <h2>পণ্য কেনাকাটা শীঘ্রই চালু হচ্ছে</h2>
+      <p>ভবিষ্যতে খামারি ও প্রাণিসম্পদ খাতের প্রয়োজনীয় পণ্য এখানে যুক্ত করা হবে। আগাম অর্ডার বা তথ্যের জন্য WhatsApp-এ যোগাযোগ করুন।</p>
+      <a href="{{ whatsapp_url }}" target="_blank" rel="noopener" class="btn btn-wa" style="margin-top:22px"><i class="bi bi-whatsapp"></i> আগাম জানতে চাই</a>
+    </div>
+    <div class="grid grid-3">
+      {% for p in products %}
+      <article class="card media-card reveal">
+        <div class="thumb">
+          <span class="tag {% if p.is_available %}{% else %}tag-amber{% endif %} tag-on">{% if p.is_available %}পাওয়া যাচ্ছে{% else %}শীঘ্রই আসছে{% endif %}</span>
+          {% if p.image %}<img src="{{ p.image.url }}" alt="{{ p.name }}" loading="lazy">{% else %}<i class="bi bi-box-seam"></i>{% endif %}
+        </div>
+        <div class="body">
+          {% if p.category %}<div class="meta"><span class="tag">{{ p.category }}</span></div>{% endif %}
+          <h3>{{ p.name }}</h3>
+          <p>{{ p.description }}</p>
+          <div class="foot">
+            <span class="price">{% if p.price %}{{ p.price|taka }}{% else %}<span style="font-size:15px;color:var(--muted);font-weight:500">মূল্য শীঘ্রই</span>{% endif %}</span>
+            <a href="{{ whatsapp_url }}" target="_blank" rel="noopener" class="tag">জিজ্ঞাসা</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

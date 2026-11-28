@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% load bn %}
+{% block title %}{{ service.title }} — {{ site.name_en }}{% endblock %}
+{% block description %}{{ service.short_description }}{% endblock %}
+{% block content %}
+{% url 'services' as services_url %}
+{% include "partials/page_hero.html" with title=service.title subtitle=service.short_description parent_url=services_url parent_label="সেবাসমূহ" eyebrow="Service" %}
+
+<section class="section">
+  <div class="container detail">
+    <div class="prose reveal">
+      {% if service.image %}<img src="{{ service.image.url }}" alt="{{ service.title }}" style="border-radius:var(--radius);margin-bottom:28px;width:100%">{% endif %}
+      {% if service.body %}<p>{{ service.body }}</p>{% endif %}
+      {% if service.detail_points %}
+        <h2>এই সেবায় যা যা থাকছে</h2>
+        <ul class="checklist">{% for pnt in service.detail_points %}<li><i class="bi bi-check-circle-fill"></i>{{ pnt }}</li>{% endfor %}</ul>
+      {% endif %}
+      {% if service.icon == "bi-mortarboard" %}
+        <a href="{% url 'courses' %}" class="btn btn-outline">চলমান কোর্সগুলো দেখুন <i class="bi bi-arrow-right"></i></a>
+      {% elif service.icon == "bi-tree" %}
+        <a href="{% url 'farm' %}" class="btn btn-outline">খামার সম্পর্কে বিস্তারিত <i class="bi bi-arrow-right"></i></a>
+      {% endif %}
+    </div>
+    <aside class="sticky">
+      <div class="side-card">
+        <h3>সেবা বুকিং</h3>
+        <ul class="kv">
+          <li><span>সেবা</span><b>{{ service.title }}</b></li>
+          <li><span>ফি</span><b class="price" style="font-size:18px">{{ service.fee|taka }}</b></li>
+          <li><span>মাধ্যম</span><b>অনলাইন / সরাসরি</b></li>
+        </ul>
+        {% if service.bookable %}
+        <a href="{% url 'booking' %}?service={{ service.slug|urlencode }}" class="btn btn-primary btn-block"><i class="bi bi-calendar2-check"></i> এখনই বুক করুন</a>
+        {% endif %}
+        <a href="{{ whatsapp_url }}" target="_blank" rel="noopener" class="btn btn-wa btn-block" style="margin-top:10px"><i class="bi bi-whatsapp"></i> WhatsApp-এ জিজ্ঞাসা</a>
+      </div>
+      {% if others %}
+      <div class="side-card">
+        <h3>অন্যান্য সেবা</h3>
+        <div class="contact-list">
+          {% for o in others %}<a class="contact-item" href="{{ o.get_absolute_url }}"><span class="ic"><i class="bi {{ o.icon }}"></i></span><b>{{ o.title }}</b></a>{% endfor %}
+        </div>
+      </div>
+      {% endif %}
+      {% include "partials/promo_card.html" %}
+    </aside>
+  </div>
+</section>
+{% endblock %}

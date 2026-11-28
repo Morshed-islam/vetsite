@@ -1,0 +1,47 @@
+{% extends "dashboard/base.html" %}{% load bn %}
+{% block title %}প্ল্যাটফর্ম{% endblock %}
+{% block heading %}প্ল্যাটফর্ম ওভারভিউ{% endblock %}
+{% block subheading %}সব ডাক্তারের সাইট, আয় ও বিজ্ঞাপন এক নজরে{% endblock %}
+{% block actions %}<a href="{% url 'dashboard:platform_tenant_add' %}" class="btn btn-primary"><i class="bi bi-person-plus"></i><span class="hide-sm"> নতুন ডাক্তার</span></a>{% endblock %}
+{% block content %}
+<div class="kpis">
+  <div class="card kpi hero"><div class="lbl">মাসিক আয় (MRR)</div><div class="val">৳{{ stats.mrr|bn }}</div><div class="foot">{{ stats.active|bn }}টি সক্রিয় সাইট থেকে</div><span class="ic"><i class="bi bi-graph-up-arrow"></i></span></div>
+  <a href="{% url 'dashboard:platform_tenants' %}" class="card kpi" style="color:inherit"><div class="lbl">মোট ডাক্তার / ক্লায়েন্ট</div><div class="val">{{ stats.tenants|bn }}</div><div class="foot">{{ stats.overdue|bn }}টির পেমেন্ট বকেয়া</div><span class="ic ic-green"><i class="bi bi-people"></i></span></a>
+  <a href="{% url 'dashboard:section_list' 'promotions' %}" class="card kpi" style="color:inherit"><div class="lbl">বিজ্ঞাপনে ক্লিক (৩০ দিন)</div><div class="val">{{ stats.clicks_30|bn }}</div><div class="foot">{{ stats.promos_live|bn }}টি প্রমোশন চালু</div><span class="ic ic-amber"><i class="bi bi-megaphone"></i></span></a>
+  <div class="card kpi"><div class="lbl">সব সাইটে বুকিং (৩০ দিন)</div><div class="val">{{ stats.bookings_30|bn }}</div><div class="foot">প্ল্যাটফর্মের ব্যবহার</div><span class="ic ic-blue"><i class="bi bi-calendar2-check"></i></span></div>
+</div>
+
+{% if expiring %}
+<div class="notice warn"><i class="bi bi-clock-history"></i><div><b>পেমেন্টের মেয়াদ শেষ / শেষ হচ্ছে:</b>
+  {% for t in expiring %}<a href="{% url 'dashboard:platform_tenant_edit' t.pk %}">{{ t.name }}</a> ({{ t.paid_until|date:"d M" }}){% if not forloop.last %}, {% endif %}{% endfor %}</div></div>
+{% endif %}
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-h"><h2><i class="bi bi-people"></i>সাম্প্রতিক ক্লায়েন্ট</h2><a class="btn btn-light btn-sm" href="{% url 'dashboard:platform_tenants' %}">সব দেখুন</a></div>
+    <div class="table-wrap"><table class="t">
+      <thead><tr><th>ডাক্তার</th><th>প্ল্যান</th><th class="hide-sm">ফি</th><th class="hide-sm">বুকিং</th></tr></thead>
+      <tbody>{% for t in tenants %}
+        <tr><td class="title-cell"><a href="{% url 'dashboard:platform_tenant_edit' t.pk %}">{{ t.name }}</a><span class="sub mono">{{ t.domain|default:t.slug }}</span></td>
+          <td><span class="plan plan-{{ t.plan }}">{{ t.get_plan_display }}</span></td>
+          <td class="hide-sm mono">{% if t.monthly_fee %}{{ t.monthly_fee|taka }}{% else %}ফ্রি{% endif %}</td><td class="hide-sm mono">{{ t.n_bookings|bn }}</td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h2><i class="bi bi-megaphone"></i>সেরা প্রমোশন</h2><a class="btn btn-light btn-sm" href="{% url 'dashboard:section_add' 'promotions' %}">+ নতুন</a></div>
+    {% if top_promos %}
+    <div class="card-b"><ul class="kv">{% for p in top_promos %}<li><span>{{ p.title|truncatechars:34 }}</span><b class="mono">{{ p.clicks|bn }} ক্লিক · {{ p.ctr }}%</b></li>{% endfor %}</ul></div>
+    {% else %}<div class="empty"><i class="bi bi-megaphone"></i>এখনো কোনো প্রমোশন নেই</div>{% endif %}
+  </div>
+</div>
+
+<div class="card card-b">
+  <h2 style="font-size:16.5px;margin-bottom:10px"><i class="bi bi-lightbulb" style="color:var(--amber-d)"></i> আয়ের তিনটি উৎস</h2>
+  <ul class="kv">
+    <li><span>১. মাসিক সাবস্ক্রিপশন</span><b>প্রতি ডাক্তার থেকে মাসিক ফি (বেসিক / প্রো প্ল্যান)</b></li>
+    <li><span>২. নিজের প্রোডাক্টের বিজ্ঞাপন</span><b>ফ্রি প্ল্যানের সব সাইটে ও ডাক্তারদের ড্যাশবোর্ডে</b></li>
+    <li><span>৩. বিজ্ঞাপনমুক্ত / হোয়াইট-লেবেল</span><b>বাড়তি ফি নিয়ে প্রমোশন ও ক্রেডিট বন্ধ</b></li>
+  </ul>
+</div>
+{% endblock %}

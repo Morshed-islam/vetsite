@@ -1,0 +1,7 @@
+{% load bn %}<article class="card service-card reveal">
+  <span class="num en">{{ forloop.counter|stringformat:"02d"|bn }}</span>
+  <div class="ic"><i class="bi {{ s.icon }}"></i></div>
+  <h3>{{ s.title }}</h3>
+  <p>{{ s.short_description }}</p>
+  <a href="{{ s.get_absolute_url }}" class="more stretched">বিস্তারিত দেখুন <i class="bi bi-arrow-right"></i></a>
+</article>

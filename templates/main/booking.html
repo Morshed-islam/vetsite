@@ -1,0 +1,64 @@
+{% extends "base.html" %}{% load bn %}
+{% block title %}অ্যাপয়েন্টমেন্ট ও বুকিং — {{ site.name_en }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" with title="অ্যাপয়েন্টমেন্ট ও বুকিং" eyebrow="Book a Consultation" subtitle="ফর্মটি পূরণ করুন, নির্ধারিত ফি পেমেন্ট করুন এবং WhatsApp-এ নিশ্চিত করুন।" %}
+
+<section class="section">
+  <div class="container detail">
+    <div class="form-card">
+      <form method="post" id="booking-form" novalidate>
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="alert alert-error">{% for e in form.non_field_errors %}{{ e }} {% endfor %}</div>{% endif %}
+
+        <h3 style="font-size:20px;margin-bottom:18px"><i class="bi bi-person-circle" style="color:var(--green-600)"></i> আপনার তথ্য</h3>
+        <div class="form-grid" style="margin-bottom:32px">
+          {% include "partials/field.html" with f=form.name %}
+          {% include "partials/field.html" with f=form.phone %}
+          {% include "partials/field.html" with f=form.district %}
+          {% include "partials/field.html" with f=form.animal_info %}
+        </div>
+
+        <h3 style="font-size:20px;margin-bottom:18px"><i class="bi bi-clipboard2-pulse" style="color:var(--green-600)"></i> সেবার বিবরণ</h3>
+        <div class="form-grid" style="margin-bottom:32px">
+          {% include "partials/field.html" with f=form.service %}
+          {% include "partials/field.html" with f=form.course help="কোর্সে ভর্তি হতে চাইলে বাছাই করুন" %}
+          {% include "partials/field.html" with f=form.mode %}
+          {% include "partials/field.html" with f=form.preferred_date %}
+          {% include "partials/field.html" with f=form.message full=True %}
+        </div>
+
+        <h3 style="font-size:20px;margin-bottom:18px"><i class="bi bi-wallet2" style="color:var(--green-600)"></i> পেমেন্ট মাধ্যম</h3>
+        <div class="pay-methods" style="margin-bottom:18px">
+          {% for r in form.payment_method %}
+          <label>{{ r.tag }}<span class="pm">
+            {% if r.data.value == "cash" %}<i class="bi bi-cash-coin"></i>{% else %}<i class="bi bi-phone"></i>{% endif %}{{ r.choice_label }}
+          </span></label>
+          {% endfor %}
+        </div>
+        <div class="form-grid" style="margin-bottom:28px">
+          {% include "partials/field.html" with f=form.transaction_id full=True help="এখন না দিলেও চলবে — পরের ধাপে WhatsApp-এ পাঠাতে পারবেন।" %}
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block"><i class="bi bi-check2-circle"></i> বুকিং নিশ্চিত করুন ও পেমেন্টে যান</button>
+      </form>
+    </div>
+
+    <aside class="sticky">
+      <div class="side-card">
+        <h3>বুকিং সারাংশ</h3>
+        <ul class="kv"><li><span>বিষয়</span><b id="item-preview">—</b></li></ul>
+        <div class="summary-amount"><span>মোট ফি</span><b id="amount-preview">—</b></div>
+      </div>
+      <div class="side-card">
+        <h3><i class="bi bi-shield-check" style="color:var(--green-600)"></i> পেমেন্ট নম্বর</h3>
+        <p style="font-size:15px;color:var(--muted)">{{ site.payment_note }}</p>
+        {% if site.bkash_number %}<div class="pay-number"><span>বিকাশ</span><code>{{ site.bkash_number }}</code></div>{% endif %}
+        {% if site.nagad_number %}<div class="pay-number"><span>নগদ</span><code>{{ site.nagad_number }}</code></div>{% endif %}
+        {% if site.rocket_number %}<div class="pay-number"><span>রকেট</span><code>{{ site.rocket_number }}</code></div>{% endif %}
+        <a href="{{ whatsapp_url }}" target="_blank" rel="noopener" class="btn btn-wa btn-block" style="margin-top:8px"><i class="bi bi-whatsapp"></i> প্রশ্ন থাকলে WhatsApp</a>
+      </div>
+    </aside>
+  </div>
+</section>
+{{ prices|json_script:"price-data" }}
+{% endblock %}

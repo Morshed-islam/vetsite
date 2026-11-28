@@ -1,0 +1,15 @@
+.git
+.github
+.venv
+__pycache__
+*.pyc
+db.sqlite3
+media/
+staticfiles/
+.env
+.env.*
+!.env.example
+dev_admin_credentials.txt
+.claude/
+*.md
+!README.md

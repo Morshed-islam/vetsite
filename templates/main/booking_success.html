@@ -1,0 +1,44 @@
+{% extends "base.html" %}{% load bn %}
+{% block title %}বুকিং সম্পন্ন — {{ site.name_en }}{% endblock %}
+{% block content %}
+<section class="section section-soft">
+  <div class="container">
+    <div class="success-hero reveal">
+      <div class="tick"><i class="bi bi-check-lg"></i></div>
+      <h1 style="font-size:clamp(28px,4vw,38px)">আপনার বুকিং গ্রহণ করা হয়েছে!</h1>
+      <p style="color:var(--muted)">বুকিং নম্বর <span class="code-pill">{{ b.code }}</span> — পেমেন্ট সম্পন্ন করে WhatsApp-এ নিশ্চিত করুন।</p>
+    </div>
+
+    <div class="detail detail-even">
+      <div class="form-card">
+        <h3>পেমেন্ট করার নিয়ম</h3>
+        <ol class="steps-list">
+          <li>নিচের যেকোনো নম্বরে <b>{{ b.amount|taka }}</b> Send Money করুন{% if b.amount == 0 %} (ফি WhatsApp-এ জানিয়ে দেওয়া হবে){% endif %}।</li>
+          <li>রেফারেন্সে বুকিং নম্বর <b class="en">{{ b.code }}</b> লিখুন।</li>
+          <li>নিচের সবুজ বাটনে ক্লিক করে WhatsApp-এ ট্রানজেকশন আইডি পাঠান।</li>
+        </ol>
+        {% if site.bkash_number %}<div class="pay-number"><span>বিকাশ (Personal)</span><span><code>{{ site.bkash_number }}</code> <button type="button" class="copy" data-copy="{{ site.bkash_number }}">কপি</button></span></div>{% endif %}
+        {% if site.nagad_number %}<div class="pay-number"><span>নগদ (Personal)</span><span><code>{{ site.nagad_number }}</code> <button type="button" class="copy" data-copy="{{ site.nagad_number }}">কপি</button></span></div>{% endif %}
+        {% if site.rocket_number %}<div class="pay-number"><span>রকেট</span><span><code>{{ site.rocket_number }}</code> <button type="button" class="copy" data-copy="{{ site.rocket_number }}">কপি</button></span></div>{% endif %}
+        <a href="{{ wa_payment_url }}" target="_blank" rel="noopener" class="btn btn-wa btn-lg btn-block" style="margin-top:16px"><i class="bi bi-whatsapp"></i> WhatsApp-এ পেমেন্ট নিশ্চিত করুন</a>
+        <p class="help" style="text-align:center;margin-top:10px;font-size:14px;color:var(--muted)">বুকিংয়ের সব তথ্য স্বয়ংক্রিয়ভাবে মেসেজে যুক্ত হয়ে যাবে।</p>
+      </div>
+      <div class="side-card">
+        <h3>বুকিং বিবরণ</h3>
+        <ul class="kv">
+          <li><span>বুকিং নং</span><b class="en">{{ b.code }}</b></li>
+          <li><span>নাম</span><b>{{ b.name }}</b></li>
+          <li><span>মোবাইল</span><b>{{ b.phone|bn }}</b></li>
+          <li><span>বিষয়</span><b>{{ b.item_name }}</b></li>
+          <li><span>মাধ্যম</span><b>{{ b.get_mode_display }}</b></li>
+          {% if b.preferred_date %}<li><span>তারিখ</span><b>{{ b.preferred_date|date:"d F, Y"|bn }}</b></li>{% endif %}
+          <li><span>পেমেন্ট</span><b>{{ b.get_payment_method_display }}</b></li>
+          <li><span>স্ট্যাটাস</span><b><span class="tag tag-amber">{{ b.get_status_display }}</span></b></li>
+        </ul>
+        <div class="summary-amount"><span>মোট ফি</span><b>{{ b.amount|taka }}</b></div>
+        <a href="{% url 'home' %}" class="btn btn-outline btn-block">হোমে ফিরে যান</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load bn %}
+{% block title %}সেবাসমূহ — {{ site.name_en }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" with title="আমাদের সেবাসমূহ" eyebrow="Our Professional Services" subtitle="গবাদিপশুর চিকিৎসা, খামার পরিদর্শন, প্রশিক্ষণ ও পূর্ণাঙ্গ খামার ব্যবস্থাপনায় বিজ্ঞানভিত্তিক সমাধান।" %}
+<section class="section">
+  <div class="container">
+    <div class="grid grid-3">{% for s in services %}{% include "partials/service_card.html" %}{% endfor %}</div>
+  </div>
+</section>
+{% include "partials/cta.html" %}
+{% endblock %}

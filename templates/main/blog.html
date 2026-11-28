@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load bn %}
+{% block title %}ব্লগ ও আর্টিকেল — {{ site.name_en }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" with title="ব্লগ ও আর্টিকেল" eyebrow="Blog & Articles" subtitle="গরুর রোগ, চিকিৎসা, খাদ্য, ঘাস চাষ ও খামার ব্যবস্থাপনা বিষয়ে তথ্যবহুল লেখা।" %}
+<section class="section">
+  <div class="container">
+    {% if categories %}
+    <div class="chips">
+      <a href="{% url 'blog' %}" class="{% if not active_category %}on{% endif %}">সব</a>
+      {% for c in categories %}<a href="?c={{ c.slug|urlencode }}" class="{% if active_category == c.slug %}on{% endif %}">{{ c.name }}</a>{% endfor %}
+    </div>
+    {% endif %}
+    {% if page.object_list %}
+      <div class="grid grid-3">{% for p in page.object_list %}{% include "partials/post_card.html" %}{% endfor %}</div>
+      {% if page.has_other_pages %}
+      <nav class="pager">
+        {% if page.has_previous %}<a href="?page={{ page.previous_page_number }}{% if active_category %}&c={{ active_category|urlencode }}{% endif %}">← আগের</a>{% endif %}
+        <span class="cur">{{ page.number|bn }} / {{ page.paginator.num_pages|bn }}</span>
+        {% if page.has_next %}<a href="?page={{ page.next_page_number }}{% if active_category %}&c={{ active_category|urlencode }}{% endif %}">পরের →</a>{% endif %}
+      </nav>
+      {% endif %}
+    {% else %}
+      <div class="empty"><i class="bi bi-journal-text"></i><h3>এখনো কোনো লেখা প্রকাশিত হয়নি</h3></div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

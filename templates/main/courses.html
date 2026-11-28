@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load bn %}
+{% block title %}অনলাইন কোর্স — {{ site.name_en }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" with title="অনলাইন কোর্স" eyebrow="Online Courses" subtitle="গবাদিপশু পালন, চিকিৎসা ব্যবস্থাপনা, মোটাতাজাকরণ ও দুগ্ধ খামার প্রশিক্ষণ — লাইভ ক্লাস ও রেকর্ডিংসহ।" %}
+<section class="section">
+  <div class="container">
+    {% if courses %}
+      <div class="grid grid-3">{% for c in courses %}{% include "partials/course_card.html" %}{% endfor %}</div>
+    {% else %}
+      <div class="empty"><i class="bi bi-mortarboard"></i><h3>নতুন কোর্স শীঘ্রই আসছে</h3><p>আপডেট পেতে WhatsApp-এ যোগাযোগ করুন।</p></div>
+    {% endif %}
+  </div>
+</section>
+{% include "partials/cta.html" %}
+{% endblock %}

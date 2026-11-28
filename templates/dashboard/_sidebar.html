@@ -1,0 +1,35 @@
+<aside class="sidebar">
+  <div class="sb-brand">
+    <span class="mark"><i class="bi bi-heart-pulse-fill"></i></span>
+    <div><strong>{{ dash_site.name_en|truncatechars:24 }}</strong><span>{% if is_super %}সুপার অ্যাডমিন{% else %}অ্যাডমিন ড্যাশবোর্ড{% endif %}</span></div>
+  </div>
+  <div class="sb-group">
+    <a class="sb-link {% if url_name == 'home' %}on{% endif %}" href="{% url 'dashboard:home' %}"><i class="bi bi-speedometer2"></i>ওভারভিউ</a>
+    <a class="sb-link {% if url_name == 'bookings' or url_name == 'booking_detail' %}on{% endif %}" href="{% url 'dashboard:bookings' %}"><i class="bi bi-calendar2-check"></i>বুকিং ও পেমেন্ট{% if pending %}<span class="count">{{ pending }}</span>{% endif %}</a>
+    <a class="sb-link {% if url_name == 'inbox' %}on{% endif %}" href="{% url 'dashboard:inbox' %}"><i class="bi bi-envelope"></i>বার্তা{% if unread %}<span class="count">{{ unread }}</span>{% endif %}</a>
+  </div>
+  {% for group, items in groups %}
+  <div class="sb-group">
+    <div class="sb-group-title">{{ group }}</div>
+    {% for key, cfg in items %}<a class="sb-link {% if current_key == key %}on{% endif %}" href="{% url 'dashboard:section_list' key %}"><i class="bi {{ cfg.icon }}"></i>{{ cfg.title }}</a>{% endfor %}
+  </div>
+  {% endfor %}
+  <div class="sb-group">
+    <div class="sb-group-title">সিস্টেম</div>
+    <a class="sb-link {% if url_name == 'settings' %}on{% endif %}" href="{% url 'dashboard:settings' %}"><i class="bi bi-gear"></i>সাইট সেটিংস</a>
+    <a class="sb-link {% if url_name == 'appearance' %}on{% endif %}" href="{% url 'dashboard:appearance' %}"><i class="bi bi-palette"></i>থিম ও রঙ</a>
+  </div>
+  {% if is_super %}
+  <div class="sb-group sb-platform">
+    <div class="sb-group-title">প্ল্যাটফর্ম (সুপার অ্যাডমিন)</div>
+    <a class="sb-link {% if url_name == 'platform_home' %}on{% endif %}" href="{% url 'dashboard:platform_home' %}"><i class="bi bi-globe2"></i>প্ল্যাটফর্ম ওভারভিউ</a>
+    <a class="sb-link {% if url_name == 'platform_tenants' or url_name == 'platform_tenant_add' or url_name == 'platform_tenant_edit' %}on{% endif %}" href="{% url 'dashboard:platform_tenants' %}"><i class="bi bi-people"></i>ডাক্তার / ক্লায়েন্ট</a>
+    <a class="sb-link {% if current_key == 'promotions' %}on{% endif %}" href="{% url 'dashboard:section_list' 'promotions' %}"><i class="bi bi-megaphone"></i>প্রমোশন / বিজ্ঞাপন</a>
+    <a class="sb-link {% if url_name == 'platform_settings' %}on{% endif %}" href="{% url 'dashboard:platform_settings' %}"><i class="bi bi-code-slash"></i>ডেভেলপার ক্রেডিট</a>
+  </div>
+  {% endif %}
+  <div class="sb-foot">
+    <a href="{{ dash_site_url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i>ওয়েবসাইট দেখুন</a>
+    <form method="post" action="{% url 'dashboard:logout' %}">{% csrf_token %}<a href="#" onclick="this.closest('form').submit();return false;"><i class="bi bi-box-arrow-left"></i>লগআউট</a></form>
+  </div>
+</aside>

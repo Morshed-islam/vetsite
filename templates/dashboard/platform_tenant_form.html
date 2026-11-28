@@ -1,0 +1,47 @@
+{% extends "dashboard/base.html" %}
+{% block title %}{% if obj %}{{ obj.name }}{% else %}নতুন ডাক্তার{% endif %}{% endblock %}
+{% block heading %}{% if obj %}{{ obj.name }}{% else %}নতুন ডাক্তার যোগ করুন{% endif %}{% endblock %}
+{% block subheading %}সাইট, প্ল্যান ও লগইন অ্যাকাউন্ট{% endblock %}
+{% block actions %}<a href="{% url 'dashboard:platform_tenants' %}" class="btn btn-light"><i class="bi bi-arrow-left"></i><span class="hide-sm"> তালিকা</span></a>{% endblock %}
+{% block content %}
+<form method="post" novalidate>{% csrf_token %}
+  {% if tform.errors or aform.errors %}<div class="alerts"><div class="alert error"><i class="bi bi-exclamation-circle"></i>কিছু তথ্য ঠিক করা প্রয়োজন — লাল চিহ্নিত ঘর দেখুন।</div></div>{% endif %}
+  <div class="form-layout">
+    <div style="display:grid;gap:18px">
+      <div class="card">
+        <div class="card-h"><h2><i class="bi bi-globe2"></i>সাইট</h2></div>
+        <div class="card-b"><div class="fields">
+          {% for f in tform %}{% if f.field.widget.input_type != "checkbox" and f.name not in "plan monthly_fee paid_until notes contact_phone" %}{% include "dashboard/_field.html" %}{% endif %}{% endfor %}
+        </div></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2><i class="bi bi-cash-coin"></i>প্ল্যান ও পেমেন্ট</h2></div>
+        <div class="card-b"><div class="fields">
+          {% include "dashboard/_field.html" with f=tform.plan %}
+          {% include "dashboard/_field.html" with f=tform.monthly_fee %}
+          {% include "dashboard/_field.html" with f=tform.paid_until %}
+          {% include "dashboard/_field.html" with f=tform.contact_phone %}
+          {% include "dashboard/_field.html" with f=tform.notes wide=True %}
+        </div></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2><i class="bi bi-key"></i>ডাক্তারের লগইন অ্যাকাউন্ট</h2></div>
+        <div class="card-b"><div class="fields">
+          {% for f in aform %}{% include "dashboard/_field.html" %}{% endfor %}
+        </div>
+        <p class="help" style="margin:12px 0 0;font-size:13.5px;color:var(--muted)">ডাক্তার এই ইউজারনেম ও পাসওয়ার্ড দিয়ে <span class="mono">/dashboard/</span>-এ লগইন করে শুধু নিজের সাইটের তথ্য দেখতে ও পরিবর্তন করতে পারবেন।</p></div>
+      </div>
+    </div>
+    <div class="side-sticky">
+      <div class="card card-b" style="display:grid;gap:10px">
+        <button class="btn btn-primary" style="justify-content:center;padding:11px"><i class="bi bi-check2"></i> {% if obj %}সংরক্ষণ করুন{% else %}ডাক্তার তৈরি করুন{% endif %}</button>
+        {% if site_url %}<a class="btn btn-light" style="justify-content:center" href="{{ site_url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i> সাইট দেখুন</a>{% endif %}
+      </div>
+      <div class="card card-b" style="display:grid;gap:10px">
+        {% for f in tform %}{% if f.field.widget.input_type == "checkbox" %}{% include "dashboard/_field.html" %}{% endif %}{% endfor %}
+      </div>
+      <div class="notice info"><i class="bi bi-info-circle"></i><div>নতুন ডাক্তার তৈরি করলে ৫টি সেবা ও কিছু প্রোডাক্ট আগে থেকেই যোগ হয়ে যাবে — ডাক্তার পরে নিজের মতো পরিবর্তন করবেন।</div></div>
+    </div>
+  </div>
+</form>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "dashboard/base.html" %}{% load bn %}
+{% block title %}বার্তা{% endblock %}
+{% block heading %}যোগাযোগ বার্তা{% endblock %}
+{% block subheading %}ওয়েবসাইটের যোগাযোগ ফর্ম থেকে আসা বার্তা{% endblock %}
+{% block content %}
+<div class="tabs">
+  <a href="?" class="{% if not only_unread %}on{% endif %}">সব</a>
+  <a href="?unread=1" class="{% if only_unread %}on{% endif %}">অপঠিত</a>
+</div>
+<div class="card">
+  {% for m in page.object_list %}
+  <div class="msg {% if not m.is_read %}unread{% endif %}">
+    <div>
+      <span class="who">{{ m.name }}</span> <span class="meta">· <a href="tel:{{ m.phone }}" class="mono">{{ m.phone }}</a> · {{ m.created_at|date:"d M Y, h:i A" }}</span>
+      {% if m.subject %}<div style="font-weight:600;color:var(--g700);font-size:14.5px">{{ m.subject }}</div>{% endif %}
+    </div>
+    <div class="actions" style="display:flex;gap:6px">
+      <a class="icon-btn" href="https://wa.me/88{{ m.phone }}" target="_blank" rel="noopener" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+      <form method="post" action="{% url 'dashboard:inbox_action' m.pk %}">{% csrf_token %}<input type="hidden" name="action" value="toggle"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="icon-btn" title="{% if m.is_read %}অপঠিত করুন{% else %}পঠিত করুন{% endif %}"><i class="bi {% if m.is_read %}bi-envelope{% else %}bi-envelope-open{% endif %}"></i></button></form>
+      <form method="post" action="{% url 'dashboard:inbox_action' m.pk %}" data-confirm="বার্তাটি মুছে ফেলতে চান?">{% csrf_token %}<input type="hidden" name="action" value="delete"><input type="hidden" name="next" value="{{ request.get_full_path }}">
+        <button class="icon-btn danger" title="মুছুন"><i class="bi bi-trash"></i></button></form>
+    </div>
+    <p>{{ m.message }}</p>
+  </div>
+  {% empty %}<div class="empty"><i class="bi bi-inbox"></i>কোনো বার্তা নেই</div>{% endfor %}
+  {% include "dashboard/_pager.html" %}
+</div>
+{% endblock %}

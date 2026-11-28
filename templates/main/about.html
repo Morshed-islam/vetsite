@@ -1,0 +1,135 @@
+{% extends "base.html" %}{% load bn %}
+{% block title %}আমার সম্পর্কে — {{ site.name_en }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" with title="আমার সম্পর্কে" eyebrow="About Me" subtitle=site.roles %}
+
+<section class="section">
+  <div class="container split">
+    <div class="split-media reveal">
+      <div class="frame">
+        {% if site.profile_photo %}<img src="{{ site.profile_photo.url }}" alt="{{ site.name_bn }}">{% else %}<span class="en" style="font-size:120px;font-weight:700;color:rgba(255,255,255,.9)">{{ site.initials }}</span>{% endif %}
+      </div>
+      <div class="exp"><strong class="en">{{ site.stat_years|bn }}+</strong>বছরের অভিজ্ঞতা</div>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">পরিচিতি</div>
+      <h2 style="font-size:clamp(28px,4vw,40px);margin-bottom:4px">{{ site.name_bn }}</h2>
+      <p class="en" style="font-weight:600;color:var(--green-600);margin-bottom:18px">{{ site.name_en }} · {{ site.degree }}</p>
+      {% for p in site.about_paragraphs %}<p>{{ p }}</p>{% endfor %}
+      {% if site.about_mission %}<p style="color:var(--muted)">{{ site.about_mission }}</p>{% endif %}
+      <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+        <a href="{% url 'booking' %}" class="btn btn-primary"><i class="bi bi-calendar2-check"></i> পরামর্শ নিন</a>
+        <a href="{% url 'contact' %}" class="btn btn-outline">যোগাযোগ</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if cards %}
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head"><div class="eyebrow">Professional Journey</div><h2>পেশাগত জীবন ও কর্মযাত্রা</h2></div>
+    <div class="grid grid-2">
+      {% for c in cards %}
+      <div class="card reveal feature" {% if forloop.last and forloop.counter|divisibleby:2 == False %}style="grid-column:1/-1"{% endif %}>
+        <div class="ic"><i class="bi {{ c.icon }}"></i></div>
+        <div><h3>{{ c.title }}</h3><p style="white-space:pre-line">{{ c.text }}</p></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if education or career %}
+<section class="section">
+  <div class="container split" style="align-items:start">
+    {% if education %}
+    <div class="reveal">
+      <div class="eyebrow">Education</div>
+      <h2>শিক্ষাগত যোগ্যতা</h2>
+      <div class="timeline" style="margin-top:28px">
+        {% for m in education %}<div class="tl-item"><div class="yr">{{ m.year|bn }}</div><h4>{{ m.title }}</h4>{% if m.description %}<p>{{ m.description }}</p>{% endif %}</div>{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+    {% if career %}
+    <div class="reveal">
+      <div class="eyebrow">Experience</div>
+      <h2>কর্ম অভিজ্ঞতা</h2>
+      <div class="timeline" style="margin-top:28px">
+        {% for m in career %}<div class="tl-item"><div class="yr">{{ m.year|bn }}</div><h4>{{ m.title }}</h4>{% if m.description %}<p>{{ m.description }}</p>{% endif %}</div>{% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if site.consultancy_list or site.book_title %}
+<section class="section section-soft">
+  <div class="container split">
+    {% if site.consultancy_list %}
+    <div class="reveal">
+      <div class="eyebrow">Consultancy Areas</div>
+      <h2>পরামর্শসেবার উল্লেখযোগ্য ক্ষেত্র</h2>
+      <ul class="checklist" style="margin-top:20px">
+        {% for item in site.consultancy_list %}<li><i class="bi bi-check-circle-fill"></i>{{ item }}</li>{% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+    {% if site.book_title %}
+    <div class="card reveal">
+      <div class="eyebrow">Books & Publications</div>
+      <div class="book-box">
+        <div class="book-cover">{{ site.book_cover_text|default:site.book_title|linebreaksbr }}</div>
+        <div>
+          <h3>{{ site.book_title }}</h3>
+          <p style="color:var(--muted)">{{ site.book_description }}</p>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if site.vision_list or site.mission_list %}
+<section class="section section-dark">
+  <div class="container">
+    {% if site.vision_list %}
+    <div class="section-head">
+      <div class="eyebrow" style="color:var(--amber-500)">Future Vision</div>
+      <h2>ভবিষ্যৎ লক্ষ্য ও পরিকল্পনা</h2>
+      {% if site.vision_intro %}<p style="color:#b8d2c6">{{ site.vision_intro }}</p>{% endif %}
+    </div>
+    <div class="grid grid-3" style="margin-bottom:48px">
+      {% for title, desc in site.vision_list %}<div class="step reveal"><h3>{{ title }}</h3>{% if desc %}<p>{{ desc }}</p>{% endif %}</div>{% endfor %}
+    </div>
+    {% endif %}
+    {% if site.mission_list %}
+    <div class="section-head" style="margin-bottom:24px"><div class="eyebrow" style="color:var(--amber-500)">Mission</div><h2>লক্ষ্য ও দর্শন</h2></div>
+    <div class="mission">
+      {% for m in site.mission_list %}<span><i class="bi bi-check2-circle"></i>{{ m }}</span>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endif %}
+
+{% if gallery %}
+<section class="section">
+  <div class="container">
+    <div class="section-head"><div class="eyebrow">Gallery</div><h2>ছবি ও ভিডিও গ্যালারি</h2></div>
+    <div class="gallery">
+      {% for g in gallery %}
+        {% if g.image %}<figure class="reveal"><img src="{{ g.image.url }}" alt="{{ g.title }}" loading="lazy"><figcaption>{{ g.title }}</figcaption></figure>
+        {% elif g.youtube_id %}<figure class="reveal"><a href="{{ g.youtube_url }}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/{{ g.youtube_id }}/hqdefault.jpg" alt="{{ g.title }}" loading="lazy"><figcaption><i class="bi bi-play-circle-fill"></i> {{ g.title }}</figcaption></a></figure>{% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% include "partials/cta.html" %}
+{% endblock %}

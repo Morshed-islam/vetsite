@@ -1,0 +1,176 @@
+{% extends "base.html" %}{% load bn %}
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <div>
+      <div class="hero-badge"><b><i class="bi bi-patch-check-fill"></i></b> {{ site.hero_badge }}</div>
+      <h1>{{ site.name_en }}</h1>
+      <div class="tagline">{{ site.tagline }}</div>
+      <p class="lead">{{ site.hero_text }}</p>
+      <div class="hero-actions">
+        <a href="{% url 'booking' %}" class="btn btn-amber btn-lg"><i class="bi bi-calendar2-check"></i> পরামর্শ বুক করুন</a>
+        <a href="{% url 'services' %}" class="btn btn-ghost-light btn-lg">সেবাসমূহ দেখুন</a>
+      </div>
+      <div class="hero-pills">
+        <span><i class="bi bi-heart-pulse"></i>Veterinary Care</span>
+        <span><i class="bi bi-people"></i>Farmer Training</span>
+        <span><i class="bi bi-flower1"></i>Agro Solutions</span>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="portrait">
+        {% if site.profile_photo %}
+          <img src="{{ site.profile_photo.url }}" alt="{{ site.name_bn }}">
+        {% else %}
+          <div class="portrait-placeholder"><div><div class="mono">{{ site.initials }}</div><small>{{ site.degree }}</small></div></div>
+        {% endif %}
+      </div>
+      <div class="float-card fc-1">
+        <div class="ic"><i class="bi bi-house-check"></i></div>
+        <div><strong>{{ site.stat_farms|bn }}+</strong><span>খামার পরিদর্শন</span></div>
+      </div>
+      <div class="float-card fc-2">
+        <div class="ic"><i class="bi bi-mortarboard"></i></div>
+        <div><strong>{{ site.stat_students|bn }}+</strong><span>শিক্ষার্থী উপকৃত</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat"><strong data-count="{{ site.stat_farms }}" data-suffix="+">{{ site.stat_farms|bn }}+</strong><span>খামার পরিদর্শন</span></div>
+      <div class="stat"><strong data-count="{{ site.stat_students }}" data-suffix="+">{{ site.stat_students|bn }}+</strong><span>উপকৃত শিক্ষার্থী</span></div>
+      <div class="stat"><strong data-count="{{ site.stat_trainees }}" data-suffix="+">{{ site.stat_trainees|bn }}+</strong><span>প্রশিক্ষিত খামারি</span></div>
+      <div class="stat"><strong data-count="{{ site.stat_years }}" data-suffix="+">{{ site.stat_years|bn }}+</strong><span>বছরের অভিজ্ঞতা</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Our Professional Services</div>
+      <h2>আমাদের সেবাসমূহ</h2>
+      <p>গবাদিপশুর চিকিৎসা থেকে শুরু করে পূর্ণাঙ্গ খামার স্থাপন — বিজ্ঞানভিত্তিক সমাধান এক জায়গায়।</p>
+    </div>
+    <div class="grid grid-3">
+      {% for s in services %}{% include "partials/service_card.html" %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container split">
+    <div class="split-media reveal">
+      <div class="frame">
+        {% if site.profile_photo %}<img src="{{ site.profile_photo.url }}" alt="{{ site.name_bn }}">{% else %}<i class="bi bi-person-badge" style="font-size:120px;color:rgba(255,255,255,.85)"></i>{% endif %}
+      </div>
+      <div class="exp"><strong class="en">{{ site.stat_farms|bn }}+</strong>খামার পরিদর্শন</div>
+    </div>
+    <div class="reveal">
+      <div class="eyebrow">About Me</div>
+      <h2 style="font-size:clamp(28px,4vw,40px)">{{ site.name_bn }}</h2>
+      <p class="en" style="color:var(--green-600);font-weight:600;font-size:15px">{{ site.roles }}</p>
+      {% with p=site.about_paragraphs|first %}{% if p %}<p style="color:var(--muted)">{{ p|truncatewords:55 }}</p>{% endif %}{% endwith %}
+      {% if site.consultancy_list %}<ul class="checklist cols-2">
+        {% for item in site.consultancy_list|slice:":6" %}<li><i class="bi bi-check-circle-fill"></i>{{ item }}</li>{% endfor %}
+      </ul>{% endif %}
+      <a href="{% url 'about' %}" class="btn btn-primary">বিস্তারিত পরিচিতি <i class="bi bi-arrow-right"></i></a>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" style="color:var(--amber-500)">How it works</div>
+      <h2>কীভাবে পরামর্শ নেবেন?</h2>
+      <p style="color:#b8d2c6">মাত্র চারটি সহজ ধাপে বুকিং সম্পন্ন করুন।</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>সেবা বাছাই</h3><p>প্রয়োজনীয় সেবা বা কোর্স বেছে নিয়ে বুকিং ফর্ম পূরণ করুন।</p></div>
+      <div class="step reveal"><h3>পেমেন্ট</h3><p>বিকাশ / নগদ / রকেটে নির্ধারিত ফি Send Money করুন।</p></div>
+      <div class="step reveal"><h3>WhatsApp-এ নিশ্চিত</h3><p>এক ক্লিকে WhatsApp-এ বুকিং নম্বর ও ট্রানজেকশন আইডি পাঠান।</p></div>
+      <div class="step reveal"><h3>সেবা গ্রহণ</h3><p>নির্ধারিত সময়ে অনলাইনে বা সরাসরি পরামর্শ ও চিকিৎসা নিন।</p></div>
+    </div>
+  </div>
+</section>
+
+{% if courses %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Online Courses</div>
+      <h2>অনলাইন কোর্স</h2>
+      <p>ঘরে বসেই শিখুন গবাদিপশু পালন, চিকিৎসা ব্যবস্থাপনা, মোটাতাজাকরণ ও দুগ্ধ খামার পরিচালনা।</p>
+    </div>
+    <div class="grid grid-3">{% for c in courses %}{% include "partials/course_card.html" %}{% endfor %}</div>
+    <div style="text-align:center;margin-top:40px"><a href="{% url 'courses' %}" class="btn btn-outline">সকল কোর্স দেখুন</a></div>
+  </div>
+</section>
+{% endif %}
+
+{% if videos %}
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Video Gallery</div>
+      <h2>ভিডিও গ্যালারি</h2>
+      <p>খামার পরিদর্শন, চিকিৎসা ও প্রশিক্ষণের বাস্তব অভিজ্ঞতা।</p>
+    </div>
+    <div class="grid grid-3">
+      {% for v in videos %}{% if v.youtube_id %}
+      <div class="reveal"><div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{{ v.youtube_id }}" title="{{ v.title }}" loading="lazy" allowfullscreen></iframe></div><p style="margin-top:12px;font-weight:600">{{ v.title }}</p></div>
+      {% endif %}{% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if testimonials %}
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Testimonials</div>
+      <h2>খামারি ও প্রশিক্ষণার্থীদের মতামত</h2>
+    </div>
+    <div class="grid grid-3">
+      {% for t in testimonials %}
+      <figure class="card quote-card reveal" style="margin:0">
+        <div class="stars">{% for i in "12345" %}{% if forloop.counter <= t.rating %}<i class="bi bi-star-fill"></i>{% else %}<i class="bi bi-star"></i>{% endif %}{% endfor %}</div>
+        <blockquote>“{{ t.message }}”</blockquote>
+        <figcaption class="who">
+          <span class="avatar">{% if t.photo %}<img src="{{ t.photo.url }}" alt="">{% else %}{{ t.name|first }}{% endif %}</span>
+          <span><strong>{{ t.name }}</strong><span>{{ t.designation }}</span></span>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if posts %}
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Blog & Articles</div>
+      <h2>সাম্প্রতিক লেখা</h2>
+      <p>গরুর রোগ, চিকিৎসা, খাদ্য, ঘাস চাষ ও খামার ব্যবস্থাপনা বিষয়ে তথ্যবহুল আর্টিকেল।</p>
+    </div>
+    <div class="grid grid-3">{% for p in posts %}{% include "partials/post_card.html" %}{% endfor %}</div>
+    <div style="text-align:center;margin-top:40px"><a href="{% url 'blog' %}" class="btn btn-outline">সকল আর্টিকেল</a></div>
+  </div>
+</section>
+{% endif %}
+
+{% if promo_cards %}
+<section class="section" style="padding-bottom:0">
+  <div class="container promo-stack">{% include "partials/promo_card.html" %}</div>
+</section>
+{% endif %}
+<div style="height:88px"></div>
+{% include "partials/cta.html" %}
+{% endblock %}

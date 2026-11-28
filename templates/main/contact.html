@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% load bn %}
+{% block title %}যোগাযোগ — {{ site.name_en }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" with title="যোগাযোগ" eyebrow="Contact" subtitle="ফোন, WhatsApp, Facebook বা YouTube — যেকোনো মাধ্যমে যোগাযোগ করুন।" %}
+<section class="section">
+  <div class="container split" style="align-items:start">
+    <div class="reveal">
+      <h2>সরাসরি যোগাযোগ</h2>
+      <p style="color:var(--muted)">জরুরি চিকিৎসা বা খামার ভিজিটের জন্য সরাসরি কল অথবা WhatsApp করুন।</p>
+      <div class="contact-list" style="margin-top:24px">
+        <a class="contact-item" href="tel:{{ site.phone }}"><span class="ic"><i class="bi bi-telephone"></i></span><div><span>ফোন</span><b>{{ site.phone|bn }}</b></div></a>
+        <a class="contact-item" href="{{ whatsapp_url }}" target="_blank" rel="noopener"><span class="ic wa"><i class="bi bi-whatsapp"></i></span><div><span>WhatsApp</span><b>মেসেজ পাঠান</b></div></a>
+        {% if site.email %}<a class="contact-item" href="mailto:{{ site.email }}"><span class="ic"><i class="bi bi-envelope"></i></span><div><span>ইমেইল</span><b class="en">{{ site.email }}</b></div></a>{% endif %}
+        {% if site.facebook %}<a class="contact-item" href="{{ site.facebook }}" target="_blank" rel="noopener"><span class="ic fb"><i class="bi bi-facebook"></i></span><div><span>Facebook</span><b>পেজ ফলো করুন</b></div></a>{% endif %}
+        {% if site.youtube %}<a class="contact-item" href="{{ site.youtube }}" target="_blank" rel="noopener"><span class="ic yt"><i class="bi bi-youtube"></i></span><div><span>YouTube</span><b>চ্যানেল সাবস্ক্রাইব করুন</b></div></a>{% endif %}
+        <div class="contact-item"><span class="ic"><i class="bi bi-geo-alt"></i></span><div><span>ঠিকানা</span><b>{{ site.address }}</b></div></div>
+      </div>
+    </div>
+    <div class="form-card reveal">
+      <h2 style="font-size:26px">বার্তা পাঠান</h2>
+      {% for m in messages %}<div class="alert alert-success">{{ m }}</div>{% endfor %}
+      <form method="post" novalidate>
+        {% csrf_token %}
+        <div class="form-grid">
+          {% for f in form %}
+          <div class="field {% if f.name == 'message' or f.name == 'subject' %}full{% endif %}">
+            <label for="{{ f.id_for_label }}">{{ f.label }}{% if f.field.required %} <span class="req">*</span>{% endif %}</label>
+            {{ f }}
+            {% for e in f.errors %}<div class="err">{{ e }}</div>{% endfor %}
+          </div>
+          {% endfor %}
+          <div class="full"><button class="btn btn-primary btn-lg btn-block" type="submit"><i class="bi bi-send"></i> পাঠান</button></div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

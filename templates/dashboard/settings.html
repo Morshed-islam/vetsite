@@ -1,0 +1,33 @@
+{% extends "dashboard/base.html" %}
+{% block title %}সাইট সেটিংস{% endblock %}
+{% block heading %}সাইট সেটিংস{% endblock %}
+{% block subheading %}প্রোফাইল, যোগাযোগ, পেমেন্ট নম্বর ও পরিসংখ্যান{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+  {% if form.errors %}<div class="alerts"><div class="alert error"><i class="bi bi-exclamation-circle"></i>কিছু তথ্য ঠিক করা প্রয়োজন।</div></div>{% endif %}
+  <div class="form-layout">
+    <div style="display:grid;gap:18px">
+      {% for title, icon, fields in groups %}
+      <div class="card">
+        <div class="card-h"><h2><i class="bi {{ icon }}"></i>{{ title }}</h2></div>
+        <div class="card-b"><div class="fields">
+          {% for f in fields %}{% if f.field.widget.input_type != "file" %}{% include "dashboard/_field.html" with wide=f.field.widget.attrs.rows %}{% endif %}{% endfor %}
+        </div></div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="side-sticky">
+      <div class="card card-b"><button class="btn btn-primary" style="width:100%;justify-content:center;padding:11px"><i class="bi bi-check2"></i> সংরক্ষণ করুন</button></div>
+      <div class="card card-b">{% include "dashboard/_field.html" with f=form.profile_photo %}</div>
+    </div>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}
+<script>
+document.querySelectorAll('input[type=file]').forEach(inp => inp.addEventListener('change', () => {
+  const img = document.querySelector('[data-preview="' + inp.id + '"]');
+  if (img && inp.files[0]) { img.src = URL.createObjectURL(inp.files[0]); img.style.display = 'block'; }
+}));
+</script>
+{% endblock %}

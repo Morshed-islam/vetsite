@@ -1,0 +1,8 @@
+<section class="page-hero">
+  <div class="container">
+    <div class="crumbs"><a href="{% url 'home' %}">হোম</a>{% if parent_url %}<span>/</span><a href="{{ parent_url }}">{{ parent_label }}</a>{% endif %}<span>/</span>{{ title }}</div>
+    {% if eyebrow %}<div class="eyebrow">{{ eyebrow }}</div>{% endif %}
+    <h1>{{ title }}</h1>
+    {% if subtitle %}<p>{{ subtitle }}</p>{% endif %}
+  </div>
+</section>

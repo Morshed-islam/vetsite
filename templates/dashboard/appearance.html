@@ -1,0 +1,26 @@
+{% extends "dashboard/base.html" %}
+{% block title %}থিম ও রঙ{% endblock %}
+{% block heading %}থিম ও রঙ{% endblock %}
+{% block subheading %}ওয়েবসাইট ও ড্যাশবোর্ডের রঙ এক ক্লিকে পরিবর্তন করুন{% endblock %}
+{% block actions %}<a href="{{ dash_site_url }}" target="_blank" rel="noopener" class="btn btn-light hide-sm"><i class="bi bi-eye"></i> সাইট দেখুন</a>{% endblock %}
+{% block content %}
+<form method="post" class="card">{% csrf_token %}
+  <div class="card-h"><h2><i class="bi bi-palette"></i>থিম বাছাই করুন</h2><button class="btn btn-primary"><i class="bi bi-check2"></i> প্রয়োগ করুন</button></div>
+  <div class="card-b">
+    <div class="theme-grid">
+      {% for key, t in themes.items %}
+      <label class="theme-opt">
+        <input type="radio" name="theme" value="{{ key }}" {% if dash_tenant.theme == key %}checked{% endif %}>
+        <div class="theme-card">
+          <div class="theme-prev" style="background:linear-gradient(140deg,{{ t.g600 }},{{ t.g900 }})">
+            Aa
+            <div class="swatches"><i style="background:{{ t.g500 }}"></i><i style="background:{{ t.a500 }}"></i><i style="background:{{ t.g100 }}"></i></div>
+          </div>
+          <div class="theme-meta"><span>{{ t.label }}</span><i class="bi bi-check-circle-fill check"></i></div>
+        </div>
+      </label>
+      {% endfor %}
+    </div>
+  </div>
+</form>
+{% endblock %}

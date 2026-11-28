@@ -1,0 +1,6 @@
+{% if platform.developer_name_en %}<span class="dev-credit">
+  Developed by <b>{{ platform.developer_name_en }}</b>{% if platform.developer_title %} · {{ platform.developer_title }}{% endif %}
+  {% if platform.developer_facebook %}<a href="{{ platform.developer_facebook }}" target="_blank" rel="noopener" aria-label="ডেভেলপারের Facebook"><i class="bi bi-facebook"></i></a>{% endif %}
+  {% if platform.developer_whatsapp %}<a href="https://wa.me/{{ platform.developer_whatsapp }}" target="_blank" rel="noopener" aria-label="ডেভেলপারের WhatsApp"><i class="bi bi-whatsapp"></i></a>{% endif %}
+  {% if platform.developer_phone %}<a href="tel:{{ platform.developer_phone }}" aria-label="ডেভেলপারকে কল করুন"><i class="bi bi-telephone"></i> <span class="en">{{ platform.developer_phone }}</span></a>{% endif %}
+</span>{% endif %}

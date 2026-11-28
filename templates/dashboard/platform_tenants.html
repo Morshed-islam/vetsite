@@ -1,0 +1,32 @@
+{% extends "dashboard/base.html" %}{% load bn %}
+{% block title %}ডাক্তার / ক্লায়েন্ট{% endblock %}
+{% block heading %}ডাক্তার / ক্লায়েন্ট{% endblock %}
+{% block subheading %}প্রতিটি ডাক্তারের আলাদা সাইট, লগইন ও প্ল্যান{% endblock %}
+{% block actions %}<a href="{% url 'dashboard:platform_tenant_add' %}" class="btn btn-primary"><i class="bi bi-person-plus"></i><span class="hide-sm"> নতুন ডাক্তার</span></a>{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="table-wrap"><table class="t">
+    <thead><tr><th>ডাক্তার</th><th class="hide-sm">লগইন</th><th>প্ল্যান</th><th class="hide-md">ফি</th><th class="hide-md">পেমেন্ট পর্যন্ত</th><th class="hide-sm">বিজ্ঞাপন</th><th>সাইট</th><th></th></tr></thead>
+    <tbody>
+    {% for t in tenants %}
+      <tr>
+        <td class="title-cell"><a href="{% url 'dashboard:platform_tenant_edit' t.pk %}">{{ t.name }}</a><span class="sub mono">{{ t.domain|default:t.slug }} · {{ t.n_bookings|bn }} বুকিং</span></td>
+        <td class="hide-sm mono">{% for m in t.members.all %}{{ m.user.username }}{% empty %}—{% endfor %}</td>
+        <td><span class="plan plan-{{ t.plan }}">{{ t.get_plan_display }}</span></td>
+        <td class="hide-md mono">{% if t.monthly_fee %}{{ t.monthly_fee|taka }}{% else %}ফ্রি{% endif %}</td>
+        <td class="hide-md">{% if t.paid_until %}<span class="{% if t.is_overdue %}pill pill-red{% endif %}">{{ t.paid_until|date:"d M Y" }}</span>{% else %}—{% endif %}</td>
+        <td class="hide-sm"><i class="bi bool {% if t.show_promotions %}bi-check-circle-fill y{% else %}bi-x-circle n{% endif %}"></i></td>
+        <td>{% if t.is_active %}<span class="pill pill-green">চালু</span>{% else %}<span class="pill pill-red">বন্ধ</span>{% endif %}</td>
+        <td><div class="actions">
+          <form method="post" action="{% url 'dashboard:platform_switch' %}">{% csrf_token %}<input type="hidden" name="tenant" value="{{ t.pk }}"><input type="hidden" name="next" value="{% url 'dashboard:home' %}">
+            <button class="icon-btn" title="এই ডাক্তারের ড্যাশবোর্ড পরিচালনা করুন"><i class="bi bi-box-arrow-in-right"></i></button></form>
+          <a class="icon-btn" href="{% url 'dashboard:platform_tenant_edit' t.pk %}" title="সম্পাদনা"><i class="bi bi-pencil"></i></a>
+        </div></td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="8"><div class="empty"><i class="bi bi-people"></i>এখনো কোনো ডাক্তার যোগ করা হয়নি</div></td></tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+</div>
+{% endblock %}

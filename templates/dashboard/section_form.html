@@ -1,0 +1,47 @@
+{% extends "dashboard/base.html" %}{% load dash %}
+{% block title %}{% if obj %}সম্পাদনা{% else %}নতুন{% endif %} · {{ cfg.title }}{% endblock %}
+{% block heading %}{% if obj %}{{ obj|truncatechars:40 }}{% else %}নতুন {{ cfg.title }}{% endif %}{% endblock %}
+{% block subheading %}{{ cfg.title }} › {% if obj %}সম্পাদনা{% else %}যোগ করুন{% endif %}{% endblock %}
+{% block actions %}<a href="{% url 'dashboard:section_list' key %}" class="btn btn-light"><i class="bi bi-arrow-left"></i><span class="hide-sm"> ফিরে যান</span></a>{% endblock %}
+{% block content %}
+<form method="post" enctype="multipart/form-data" novalidate>{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alerts"><div class="alert error">{% for e in form.non_field_errors %}{{ e }} {% endfor %}</div></div>{% endif %}
+  {% if form.errors %}<div class="alerts"><div class="alert error"><i class="bi bi-exclamation-circle"></i>কিছু তথ্য ঠিক করা প্রয়োজন — লাল চিহ্নিত ঘর দেখুন।</div></div>{% endif %}
+  <div class="form-layout">
+    <div class="card">
+      <div class="card-h"><h2><i class="bi {{ cfg.icon }}"></i>তথ্য</h2></div>
+      <div class="card-b"><div class="fields">
+        {% for f in form %}{% if f.field.widget.input_type != "checkbox" and f.field.widget.input_type != "file" %}
+          {% with t=f.field.widget.input_type %}
+            {% include "dashboard/_field.html" with wide=f.field.widget.attrs.rows %}
+          {% endwith %}
+        {% endif %}{% endfor %}
+      </div></div>
+    </div>
+    <div class="side-sticky">
+      <div class="card card-b" style="display:grid;gap:12px">
+        <button class="btn btn-primary" style="justify-content:center;padding:11px" name="save"><i class="bi bi-check2"></i> সংরক্ষণ করুন</button>
+        <button class="btn btn-light" style="justify-content:center" name="add_another"><i class="bi bi-plus"></i> সংরক্ষণ ও আরেকটি</button>
+        {% if view_url %}<a class="btn btn-light" style="justify-content:center" href="{{ view_url }}" target="_blank"><i class="bi bi-box-arrow-up-right"></i> সাইটে দেখুন</a>{% endif %}
+      </div>
+      {% for f in form %}{% if f.field.widget.input_type == "file" %}<div class="card card-b">{% include "dashboard/_field.html" %}</div>{% endif %}{% endfor %}
+      <div class="card card-b" style="display:grid;gap:10px">
+        {% for f in form %}{% if f.field.widget.input_type == "checkbox" %}{% include "dashboard/_field.html" %}{% endif %}{% endfor %}
+      </div>
+    </div>
+  </div>
+</form>
+{% if obj %}
+<form method="post" action="{% url 'dashboard:section_delete' key obj.pk %}" data-confirm="“{{ obj }}” মুছে ফেলতে চান? এটি ফেরত আনা যাবে না।" style="margin-top:18px">{% csrf_token %}
+  <button class="btn btn-danger"><i class="bi bi-trash"></i> মুছে ফেলুন</button>
+</form>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+<script>
+document.querySelectorAll('input[type=file]').forEach(inp => inp.addEventListener('change', () => {
+  const img = document.querySelector('[data-preview="' + inp.id + '"]');
+  if (img && inp.files[0]) { img.src = URL.createObjectURL(inp.files[0]); img.style.display = 'block'; }
+}));
+</script>
+{% endblock %}

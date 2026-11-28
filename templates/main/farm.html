@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load bn %}
+{% block title %}{{ site.farm_title }} — {{ site.name_en }}{% endblock %}
+{% block content %}
+{% include "partials/page_hero.html" with title=site.farm_title eyebrow="Our Farm" subtitle=site.farm_subtitle %}
+<section class="section">
+  <div class="container" style="display:grid;gap:72px">
+    {% for s in sections %}
+    <div class="split reveal">
+      <div class="split-media" {% if forloop.counter|divisibleby:2 %}style="order:2"{% endif %}>
+        <div class="frame" style="aspect-ratio:4/3">
+          {% if s.image %}<img src="{{ s.image.url }}" alt="{{ s.title }}" loading="lazy">{% else %}<i class="bi bi-tree" style="font-size:96px;color:rgba(255,255,255,.85)"></i>{% endif %}
+        </div>
+      </div>
+      <div>
+        <div class="eyebrow">{{ forloop.counter|stringformat:"02d"|bn }}</div>
+        <h2>{{ s.title }}</h2>
+        <p style="color:var(--muted);white-space:pre-line">{{ s.text }}</p>
+      </div>
+    </div>
+    {% empty %}
+    <div class="empty"><i class="bi bi-tree"></i><h3>খামারের তথ্য শীঘ্রই যুক্ত হবে</h3></div>
+    {% endfor %}
+  </div>
+</section>
+{% include "partials/cta.html" %}
+{% endblock %}

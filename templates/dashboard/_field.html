@@ -1,0 +1,19 @@
+{% if f.field.widget.input_type == "checkbox" %}
+  <div class="switch-row"><label for="{{ f.id_for_label }}">{{ f.label }}</label>{{ f }}</div>
+{% elif f.field.widget.input_type == "file" %}
+  <div class="f {% if f.errors %}has-err{% endif %}">
+    <label>{{ f.label }}</label>
+    <div class="upload">
+      {% if f.value and f.value.url %}<img src="{{ f.value.url }}" alt="" data-preview="{{ f.id_for_label }}">{% else %}<img alt="" data-preview="{{ f.id_for_label }}" style="display:none">{% endif %}
+      {{ f }}
+    </div>
+    {% for e in f.errors %}<div class="err">{{ e }}</div>{% endfor %}
+  </div>
+{% else %}
+  <div class="f {% if wide or f.field.max_length >= 200 %}full{% endif %} {% if f.errors %}has-err{% endif %}">
+    <label for="{{ f.id_for_label }}">{{ f.label }}{% if f.field.required %} <span class="req">*</span>{% endif %}</label>
+    {{ f }}
+    {% if f.help_text %}<div class="help">{{ f.help_text|safe }}</div>{% endif %}
+    {% for e in f.errors %}<div class="err">{{ e }}</div>{% endfor %}
+  </div>
+{% endif %}

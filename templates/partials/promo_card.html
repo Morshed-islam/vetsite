@@ -1,0 +1,11 @@
+{% for p in promo_cards %}
+<a class="promo-card reveal" href="{% url 'promo_click' p.pk %}" target="_blank" rel="noopener sponsored">
+  {% if p.image %}<img src="{{ p.image.url }}" alt="" loading="lazy">{% endif %}
+  <div class="pc-body">
+    <span class="promo-tag">স্পনসরড</span>
+    <h3>{{ p.title }}</h3>
+    {% if p.text %}<p>{{ p.text }}</p>{% endif %}
+    <span class="btn btn-amber" style="padding:9px 18px;font-size:15px">{{ p.cta_label }} <i class="bi bi-arrow-up-right"></i></span>
+  </div>
+</a>
+{% endfor %}

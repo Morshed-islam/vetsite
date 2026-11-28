@@ -1,0 +1,19 @@
+{% load bn %}<article class="card media-card reveal">
+  <div class="thumb">
+    {% if c.enrollment_open %}<span class="tag tag-amber tag-on">ভর্তি চলছে</span>{% endif %}
+    {% if c.image %}<img src="{{ c.image.url }}" alt="{{ c.title }}" loading="lazy">{% else %}<i class="bi bi-mortarboard"></i>{% endif %}
+  </div>
+  <div class="body">
+    <div class="meta">
+      <span><i class="bi bi-broadcast"></i>{{ c.get_mode_display }}</span>
+      <span><i class="bi bi-clock"></i>{{ c.duration }}</span>
+      <span><i class="bi bi-camera-video"></i>{{ c.total_classes|bn }}টি ক্লাস</span>
+    </div>
+    <h3><a href="{{ c.get_absolute_url }}" class="stretched" style="color:inherit">{{ c.title }}</a></h3>
+    <p>{{ c.short_description }}</p>
+    <div class="foot">
+      <span class="price">{{ c.final_price|taka }}{% if c.discount_price %}<del>{{ c.price|taka }}</del>{% endif %}</span>
+      <span class="tag">বিস্তারিত →</span>
+    </div>
+  </div>
+</article>

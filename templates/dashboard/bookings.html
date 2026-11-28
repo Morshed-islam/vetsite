@@ -1,0 +1,42 @@
+{% extends "dashboard/base.html" %}{% load bn dash %}
+{% block title %}বুকিং ও পেমেন্ট{% endblock %}
+{% block heading %}বুকিং ও পেমেন্ট{% endblock %}
+{% block subheading %}সকল অ্যাপয়েন্টমেন্ট, কোর্স ভর্তি ও পেমেন্ট যাচাই{% endblock %}
+{% block content %}
+<div class="tabs">
+  {% for key, label, n in tabs %}<a href="?status={{ key }}{% if q %}&q={{ q|urlencode }}{% endif %}" class="{% if status == key %}on{% endif %}">{{ label }} <b>{{ n|bn }}</b></a>{% endfor %}
+</div>
+<form class="toolbar" method="get">
+  <input type="hidden" name="status" value="{{ status }}">
+  <div class="search"><i class="bi bi-search"></i><input class="d-input" type="search" name="q" value="{{ q }}" placeholder="নাম, মোবাইল, বুকিং নং বা TrxID"></div>
+  <button class="btn btn-light">খুঁজুন</button>
+</form>
+<div class="card">
+  {% if page.object_list %}
+  <div class="table-wrap"><table class="t">
+    <thead><tr><th>গ্রাহক</th><th class="hide-sm">বিষয়</th><th class="hide-md">মাধ্যম</th><th>পরিমাণ</th><th class="hide-md">TrxID</th><th>স্ট্যাটাস</th><th></th></tr></thead>
+    <tbody>
+    {% for b in page.object_list %}
+      <tr>
+        <td class="title-cell"><a href="{% url 'dashboard:booking_detail' b.pk %}">{{ b.name }}</a><span class="sub"><span class="mono">{{ b.code }}</span> · {{ b.phone }} · {{ b.created_at|date:"d M" }}</span></td>
+        <td class="hide-sm">{{ b.item_name }}</td>
+        <td class="hide-md"><span class="chip">{{ b.get_mode_display }}</span></td>
+        <td class="mono">{{ b.amount|taka }}<span class="sub">{{ b.get_payment_method_display }}</span></td>
+        <td class="hide-md mono">{{ b.transaction_id|default:"—" }}</td>
+        <td>
+          <form method="post" action="{% url 'dashboard:booking_status' b.pk %}">{% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <select name="status" class="d-input status-select" data-autosubmit aria-label="স্ট্যাটাস">
+              {% for k, l in statuses %}<option value="{{ k }}" {% if b.status == k %}selected{% endif %}>{{ l }}</option>{% endfor %}
+            </select>
+          </form>
+        </td>
+        <td><div class="actions"><a class="icon-btn" href="{% url 'dashboard:booking_detail' b.pk %}" title="বিস্তারিত"><i class="bi bi-eye"></i></a></div></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% include "dashboard/_pager.html" %}
+  {% else %}<div class="empty"><i class="bi bi-calendar2-x"></i>কোনো বুকিং পাওয়া যায়নি</div>{% endif %}
+</div>
+{% endblock %}

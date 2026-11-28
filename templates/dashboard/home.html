@@ -1,0 +1,104 @@
+{% extends "dashboard/base.html" %}{% load bn dash %}
+{% block heading %}স্বাগতম, {{ request.user.get_full_name|default:request.user.username }}{% endblock %}
+{% block actions %}<a href="{% url 'dashboard:section_add' 'blog' %}" class="btn btn-light hide-sm"><i class="bi bi-plus-lg"></i> নতুন পোস্ট</a>{% endblock %}
+{% block content %}
+<div class="kpis">
+  <div class="card kpi hero">
+    <div class="lbl">এ মাসের আয়</div>
+    <div class="val">৳{{ kpi.month_revenue|bn }}</div>
+    <div class="foot">পেমেন্ট সম্পন্ন বুকিং থেকে</div>
+    <span class="ic"><i class="bi bi-cash-stack"></i></span>
+  </div>
+  <a href="{% url 'dashboard:bookings' %}?status=pending" class="card kpi" style="color:inherit">
+    <div class="lbl">পেমেন্ট বাকি</div>
+    <div class="val">{{ kpi.pending|bn }}</div>
+    <div class="foot">যাচাই করা প্রয়োজন →</div>
+    <span class="ic ic-amber"><i class="bi bi-hourglass-split"></i></span>
+  </a>
+  <a href="{% url 'dashboard:bookings' %}" class="card kpi" style="color:inherit">
+    <div class="lbl">এ মাসের বুকিং</div>
+    <div class="val">{{ kpi.month_bookings|bn }}</div>
+    <div class="foot">মোট {{ kpi.total|bn }}টি বুকিং</div>
+    <span class="ic ic-green"><i class="bi bi-calendar2-check"></i></span>
+  </a>
+  <a href="{% url 'dashboard:inbox' %}?unread=1" class="card kpi" style="color:inherit">
+    <div class="lbl">নতুন বার্তা</div>
+    <div class="val">{{ kpi.unread|bn }}</div>
+    <div class="foot">{{ kpi.courses|bn }}টি কোর্সে ভর্তি চলছে</div>
+    <span class="ic ic-blue"><i class="bi bi-envelope"></i></span>
+  </a>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-h"><h2><i class="bi bi-bar-chart-line"></i>গত ১৪ দিনের বুকিং</h2></div>
+    <div class="card-b">
+      <div class="chart">
+        {% for c in chart %}
+        <div class="bar" title="{{ c.day|date:'d M' }}: {{ c.n }}">
+          <div class="col {% if not c.n %}zero{% endif %}" style="height:{% if c.n %}{{ c.pct }}{% else %}2{% endif %}%">{% if c.n %}<span>{{ c.n|bn }}</span>{% endif %}</div>
+          <div class="d">{{ c.day|date:"d/m" }}</div>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-h"><h2><i class="bi bi-pie-chart"></i>বুকিং স্ট্যাটাস</h2></div>
+    <div class="card-b">
+      <div class="status-list">
+        {% for key, label, n in status_rows %}
+        <a class="status-row" href="{% url 'dashboard:bookings' %}?status={{ key }}" style="color:inherit">
+          <span>{{ label }}</span>
+          <span class="meter"><i style="width:{% if kpi.total %}{% widthratio n kpi.total 100 %}{% else %}0{% endif %}%;background:var(--{% if key == 'pending' %}amber{% elif key == 'paid' %}blue{% elif key == 'confirmed' %}g500{% elif key == 'cancelled' %}red{% else %}slate{% endif %})"></i></span>
+          <b class="mono" style="text-align:right">{{ n|bn }}</b>
+        </a>
+        {% endfor %}
+      </div>
+      {% if top_services %}
+      <h3 style="font-size:14px;margin:22px 0 10px;color:var(--muted)">জনপ্রিয় সেবা</h3>
+      <ul class="kv">{% for s in top_services %}<li><span>{{ s.service__title }}</span><b class="mono">{{ s.n|bn }}</b></li>{% endfor %}</ul>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-h"><h2><i class="bi bi-clock-history"></i>সাম্প্রতিক বুকিং</h2><a href="{% url 'dashboard:bookings' %}" class="btn btn-light btn-sm">সব দেখুন</a></div>
+    {% if recent %}
+    <div class="table-wrap"><table class="t">
+      <thead><tr><th>বুকিং</th><th class="hide-sm">বিষয়</th><th>পরিমাণ</th><th>স্ট্যাটাস</th></tr></thead>
+      <tbody>{% for b in recent %}
+        <tr>
+          <td class="title-cell"><a href="{% url 'dashboard:booking_detail' b.pk %}">{{ b.name }}</a><span class="sub mono">{{ b.code }} · {{ b.created_at|date:"d M, H:i" }}</span></td>
+          <td class="hide-sm">{{ b.item_name }}</td>
+          <td class="mono">{{ b.amount|taka }}</td>
+          <td>{% status_pill b %}</td>
+        </tr>{% endfor %}
+      </tbody>
+    </table></div>
+    {% else %}<div class="empty"><i class="bi bi-calendar2"></i>এখনো কোনো বুকিং আসেনি</div>{% endif %}
+  </div>
+  <div class="card">
+    <div class="card-h"><h2><i class="bi bi-envelope"></i>সাম্প্রতিক বার্তা</h2><a href="{% url 'dashboard:inbox' %}" class="btn btn-light btn-sm">ইনবক্স</a></div>
+    {% for m in recent_messages %}
+      <div class="msg {% if not m.is_read %}unread{% endif %}" style="grid-template-columns:1fr">
+        <div><span class="who">{{ m.name }}</span> <span class="meta">· {{ m.created_at|timesince }} আগে</span></div>
+        <p style="margin:0">{{ m.message|truncatechars:90 }}</p>
+      </div>
+    {% empty %}<div class="empty"><i class="bi bi-inbox"></i>কোনো বার্তা নেই</div>{% endfor %}
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-h"><h2><i class="bi bi-lightning-charge"></i>দ্রুত কাজ</h2></div>
+  <div class="card-b" style="display:flex;flex-wrap:wrap;gap:10px">
+    <a class="btn btn-light" href="{% url 'dashboard:section_add' 'courses' %}"><i class="bi bi-mortarboard"></i> নতুন কোর্স</a>
+    <a class="btn btn-light" href="{% url 'dashboard:section_add' 'blog' %}"><i class="bi bi-journal-plus"></i> নতুন ব্লগ</a>
+    <a class="btn btn-light" href="{% url 'dashboard:section_add' 'gallery' %}"><i class="bi bi-image"></i> গ্যালারিতে ছবি</a>
+    <a class="btn btn-light" href="{% url 'dashboard:section_add' 'testimonials' %}"><i class="bi bi-chat-quote"></i> নতুন রিভিউ</a>
+    <a class="btn btn-light" href="{% url 'dashboard:settings' %}"><i class="bi bi-wallet2"></i> পেমেন্ট নম্বর</a>
+  </div>
+</div>
+{% endblock %}

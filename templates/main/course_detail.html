@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% load bn %}
+{% block title %}{{ course.title }} — {{ site.name_en }}{% endblock %}
+{% block description %}{{ course.short_description }}{% endblock %}
+{% block content %}
+{% url 'courses' as courses_url %}
+{% include "partials/page_hero.html" with title=course.title subtitle=course.short_description parent_url=courses_url parent_label="অনলাইন কোর্স" eyebrow="Course" %}
+<section class="section">
+  <div class="container detail">
+    <div class="prose reveal">
+      {% if course.image %}<img src="{{ course.image.url }}" alt="{{ course.title }}" style="border-radius:var(--radius);margin-bottom:28px;width:100%">{% endif %}
+      {% if course.description %}<h2 style="margin-top:0">কোর্স পরিচিতি</h2><p>{{ course.description }}</p>{% endif %}
+      {% if course.curriculum_points %}
+        <h2>কোর্সে যা শিখবেন</h2>
+        <ul class="checklist">{% for pnt in course.curriculum_points %}<li><i class="bi bi-check-circle-fill"></i>{{ pnt }}</li>{% endfor %}</ul>
+      {% endif %}
+      <h2>কোর্সের সুবিধা</h2>
+      <div class="grid grid-2" style="margin-top:16px">
+        <div class="feature"><div class="ic"><i class="bi bi-camera-video"></i></div><div><h3>লাইভ ক্লাস</h3><p>সরাসরি প্রশ্ন করার সুযোগ</p></div></div>
+        <div class="feature"><div class="ic"><i class="bi bi-collection-play"></i></div><div><h3>ক্লাস রেকর্ডিং</h3><p>যেকোনো সময় আবার দেখুন</p></div></div>
+        <div class="feature"><div class="ic"><i class="bi bi-people"></i></div><div><h3>সাপোর্ট গ্রুপ</h3><p>কোর্স শেষেও পরামর্শ</p></div></div>
+        <div class="feature"><div class="ic"><i class="bi bi-award"></i></div><div><h3>সার্টিফিকেট</h3><p>কোর্স সম্পন্নে সনদ</p></div></div>
+      </div>
+    </div>
+    <aside class="sticky">
+      <div class="side-card">
+        <div class="price" style="font-size:32px;margin-bottom:6px">{{ course.final_price|taka }}{% if course.discount_price %}<del>{{ course.price|taka }}</del>{% endif %}</div>
+        <ul class="kv">
+          <li><span>মাধ্যম</span><b>{{ course.get_mode_display }}</b></li>
+          <li><span>সময়কাল</span><b>{{ course.duration }}</b></li>
+          <li><span>মোট ক্লাস</span><b>{{ course.total_classes|bn }}টি</b></li>
+          {% if course.start_date %}<li><span>শুরু</span><b>{{ course.start_date|date:"d F, Y"|bn }}</b></li>{% endif %}
+          <li><span>ভর্তি</span><b>{% if course.enrollment_open %}চলছে{% else %}বন্ধ{% endif %}</b></li>
+        </ul>
+        {% if course.enrollment_open %}
+          <a href="{% url 'booking' %}?course={{ course.slug|urlencode }}" class="btn btn-primary btn-block btn-lg"><i class="bi bi-pencil-square"></i> এখনই ভর্তি হোন</a>
+        {% endif %}
+        <a href="{{ whatsapp_url }}" target="_blank" rel="noopener" class="btn btn-wa btn-block" style="margin-top:10px"><i class="bi bi-whatsapp"></i> WhatsApp-এ জিজ্ঞাসা</a>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}

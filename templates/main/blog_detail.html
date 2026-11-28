@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% load bn %}
+{% block title %}{{ post.title }} — {{ site.name_en }}{% endblock %}
+{% block description %}{{ post.excerpt }}{% endblock %}
+{% block content %}
+{% url 'blog' as blog_url %}
+{% include "partials/page_hero.html" with title=post.title subtitle=post.excerpt parent_url=blog_url parent_label="ব্লগ" %}
+<section class="section">
+  <div class="container detail">
+    <article class="prose">
+      <div class="meta" style="margin-bottom:24px">
+        {% if post.category %}<span class="tag">{{ post.category.name }}</span>{% endif %}
+        <span><i class="bi bi-calendar3"></i>{{ post.created_at|date:"d F, Y"|bn }}</span>
+        <span><i class="bi bi-person"></i>{{ site.name_bn }}</span>
+      </div>
+      {% if post.image %}<img src="{{ post.image.url }}" alt="{{ post.title }}" style="border-radius:var(--radius);margin-bottom:28px;width:100%">{% endif %}
+      {{ post.content|linebreaks }}
+    </article>
+    <aside class="sticky">
+      <div class="side-card">
+        <h3>লেখক</h3>
+        <div class="who" style="display:flex;gap:12px;align-items:center;margin-bottom:14px">
+          <span class="avatar">{% if site.profile_photo %}<img src="{{ site.profile_photo.url }}" alt="">{% else %}ক{% endif %}</span>
+          <span><strong>{{ site.name_bn }}</strong><span style="display:block;font-size:14px;color:var(--muted)">{{ site.degree }}</span></span>
+        </div>
+        <p style="font-size:15px;color:var(--muted)">আপনার খামারের নির্দিষ্ট সমস্যা নিয়ে সরাসরি পরামর্শ নিতে চান?</p>
+        <a href="{% url 'booking' %}" class="btn btn-primary btn-block">পরামর্শ বুক করুন</a>
+      </div>
+      {% if related %}
+      <div class="side-card">
+        <h3>আরও পড়ুন</h3>
+        <ul class="kv">{% for r in related %}<li><a href="{{ r.get_absolute_url }}">{{ r.title }}</a></li>{% endfor %}</ul>
+      </div>
+      {% endif %}
+      {% include "partials/promo_card.html" %}
+    </aside>
+  </div>
+</section>
+{% endblock %}

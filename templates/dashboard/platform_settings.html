@@ -1,0 +1,22 @@
+{% extends "dashboard/base.html" %}
+{% block title %}ডেভেলপার ক্রেডিট{% endblock %}
+{% block heading %}ডেভেলপার ক্রেডিট ও প্ল্যাটফর্ম{% endblock %}
+{% block subheading %}সব সাইট ও ড্যাশবোর্ডের ফুটারে যা দেখাবে{% endblock %}
+{% block content %}
+<form method="post" novalidate>{% csrf_token %}
+  <div class="form-layout">
+    <div class="card">
+      <div class="card-h"><h2><i class="bi bi-code-slash"></i>ডেভেলপারের তথ্য</h2></div>
+      <div class="card-b"><div class="fields">{% for f in form %}{% include "dashboard/_field.html" %}{% endfor %}</div></div>
+    </div>
+    <div class="side-sticky">
+      <div class="card card-b"><button class="btn btn-primary" style="width:100%;justify-content:center;padding:11px"><i class="bi bi-check2"></i> সংরক্ষণ করুন</button></div>
+      <div class="card card-b">
+        <div style="font-size:13px;color:var(--muted);margin-bottom:8px">প্রিভিউ</div>
+        <div style="font-size:14px">{% include "partials/dev_credit.html" %}</div>
+      </div>
+      <div class="notice info"><i class="bi bi-info-circle"></i><div>কোনো ডাক্তারের সাইটে ক্রেডিট লুকাতে চাইলে (যেমন হোয়াইট-লেবেল প্ল্যান) — ডাক্তার / ক্লায়েন্ট পেজে “ডেভেলপার ক্রেডিট দেখাবে” বন্ধ করুন।</div></div>
+    </div>
+  </div>
+</form>
+{% endblock %}

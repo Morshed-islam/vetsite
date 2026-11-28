@@ -1,0 +1,48 @@
+{% extends "dashboard/base.html" %}{% load bn dash %}
+{% block title %}{{ cfg.title }}{% endblock %}
+{% block heading %}{{ cfg.title }}{% endblock %}
+{% block subheading %}মোট {{ page.paginator.count|bn }}টি{% endblock %}
+{% block actions %}<a href="{% url 'dashboard:section_add' key %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i><span class="hide-sm"> নতুন যোগ করুন</span></a>{% endblock %}
+{% block content %}
+<form class="toolbar" method="get">
+  <div class="search"><i class="bi bi-search"></i><input class="d-input" type="search" name="q" value="{{ q }}" placeholder="খুঁজুন…"></div>
+  <button class="btn btn-light">খুঁজুন</button>
+  {% if q %}<a class="btn btn-light" href="?">মুছুন</a>{% endif %}
+</form>
+<div class="card">
+  {% if page.object_list %}
+  <div class="table-wrap"><table class="t">
+    <thead><tr>{% for attr, label, kind in cfg.columns %}<th {% if forloop.counter > 3 %}class="hide-sm"{% endif %}>{{ label }}</th>{% endfor %}<th></th></tr></thead>
+    <tbody>
+    {% for obj in page.object_list %}
+      <tr>
+        {% for attr, label, kind in cfg.columns %}
+          <td class="{% if forloop.counter > 3 %}hide-sm{% endif %} {% if kind == 'text' and forloop.counter <= 2 %}title-cell{% endif %}" {% if kind == 'image' %}style="width:60px"{% endif %}>
+            {% if kind == "bool" %}
+              {% if attr in cfg.toggles %}
+                <form method="post" action="{% url 'dashboard:section_toggle' key obj.pk attr %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+                  <button class="tgl {% if obj|get_attr:attr %}on{% endif %}" title="{{ label }} পরিবর্তন করুন" aria-label="{{ label }}"><span></span></button>
+                </form>
+              {% else %}<i class="bi bool {% if obj|get_attr:attr %}bi-check-circle-fill y{% else %}bi-x-circle n{% endif %}"></i>{% endif %}
+            {% elif kind == "text" and forloop.counter <= 2 %}
+              <a href="{% url 'dashboard:section_edit' key obj.pk %}">{% cell obj attr kind %}</a>
+            {% else %}{% cell obj attr kind %}{% endif %}
+          </td>
+        {% endfor %}
+        <td><div class="actions">
+          {% if obj.get_absolute_url %}<a class="icon-btn hide-sm" href="{{ obj.get_absolute_url }}" target="_blank" title="সাইটে দেখুন"><i class="bi bi-box-arrow-up-right"></i></a>{% endif %}
+          <a class="icon-btn" href="{% url 'dashboard:section_edit' key obj.pk %}" title="সম্পাদনা"><i class="bi bi-pencil"></i></a>
+          <form method="post" action="{% url 'dashboard:section_delete' key obj.pk %}" data-confirm="“{{ obj }}” মুছে ফেলতে চান? এটি ফেরত আনা যাবে না।">{% csrf_token %}
+            <button class="icon-btn danger" title="মুছুন"><i class="bi bi-trash"></i></button>
+          </form>
+        </div></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table></div>
+  {% include "dashboard/_pager.html" %}
+  {% else %}
+    <div class="empty"><i class="bi {{ cfg.icon }}"></i>{% if q %}কিছু পাওয়া যায়নি{% else %}এখনো কিছু যোগ করা হয়নি{% endif %}<div style="margin-top:14px"><a href="{% url 'dashboard:section_add' key %}" class="btn btn-primary"><i class="bi bi-plus-lg"></i> নতুন যোগ করুন</a></div></div>
+  {% endif %}
+</div>
+{% endblock %}
