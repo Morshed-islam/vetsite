@@ -41,6 +41,8 @@ h1, h2, h3 { margin: 0; line-height: 1.3; color: var(--g900); }
 .sb-foot a:hover { background: rgba(255,255,255,.06); color: #fff; }
 
 .main { min-width: 0; display: flex; flex-direction: column; }
+/* Mobile menu backdrop — hidden by default so it never takes a grid column on desktop. */
+.scrim { display: none; }
 .topbar { position: sticky; top: 0; z-index: 20; background: rgba(244,247,245,.85); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .topbar-in { display: flex; align-items: center; gap: 14px; padding: 14px 28px; }
 .topbar h1 { font-size: 21px; }
