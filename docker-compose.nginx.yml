@@ -1,0 +1,23 @@
+# Run VetSite behind an Nginx that already runs on the host (no Caddy).
+# Enable on the server by putting this in .env:
+#   COMPOSE_FILE=docker-compose.yml:docker-compose.nginx.yml
+#   WEB_PORT=8095
+# Nginx then proxies to 127.0.0.1:${WEB_PORT} and serves ./data/static + ./data/media
+# directly (see deploy/nginx-vetsite.conf). HTTPS comes from certbot.
+
+services:
+  db:
+    # small-server tuning
+    command: ["postgres", "-c", "shared_buffers=64MB", "-c", "max_connections=40"]
+
+  web:
+    command: ["gunicorn", "config.wsgi:application", "--bind", "0.0.0.0:8000",
+              "--workers", "2", "--threads", "2", "--timeout", "60", "--access-logfile", "-"]
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8095}:8000"   # only reachable from this server (Nginx)
+    volumes:
+      - ./data/media:/app/media
+      - ./data/static:/app/static_public
+
+  caddy:
+    profiles: ["caddy"]   # not started in Nginx mode

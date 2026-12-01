@@ -12,7 +12,7 @@
 # Options (environment variables):
 #   BRANCH=main          branch to deploy
 #   SKIP_BACKUP=1        don't dump the database before deploying
-#   DEPLOY_SERVICES="db web caddy"   which services to (re)start
+#   DEPLOY_SERVICES="db web"   which services to (re)start (default: all enabled in the compose files)
 #   REF=<commit>         deploy a specific commit (rollback), e.g. REF=6f65cc2
 set -euo pipefail
 
@@ -26,7 +26,7 @@ APP_DIR="${DEPLOY_APP_DIR}"
 cd "$APP_DIR"
 
 BRANCH="${BRANCH:-main}"
-DEPLOY_SERVICES="${DEPLOY_SERVICES:-db web caddy}"
+DEPLOY_SERVICES="${DEPLOY_SERVICES:-}"   # empty = every service enabled by COMPOSE_FILE / profiles
 BACKUP_DIR="$APP_DIR/backups"
 export WEB_IMAGE="vetsite:local"   # image is built here, not pulled from a registry
 
@@ -65,7 +65,7 @@ fi
 say "Docker image বানানো হচ্ছে"
 docker compose build web
 
-say "সার্ভিস চালু হচ্ছে: $DEPLOY_SERVICES"
+say "সার্ভিস চালু হচ্ছে: ${DEPLOY_SERVICES:-সব}"
 # shellcheck disable=SC2086
 docker compose up -d --remove-orphans $DEPLOY_SERVICES
 
